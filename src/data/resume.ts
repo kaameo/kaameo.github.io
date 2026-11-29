@@ -58,7 +58,7 @@ export const resume: Resume = {
       subtitle: "개발팀 인턴 6개월 → 연구원",
       period: "2025. 03 - 2026. 07",
       description:
-        "보안 로그를 수집/분석해 AI 보고서를 만드는 B2B SaaS Sentivex의 수집 플랫폼, 서비스 백엔드, AWS 인프라를 설계, 운영",
+        "보안 로그를 수집/분석해 AI 보고서를 만드는 B2B SaaS\n수집 플랫폼, 코어 백엔드, AI 보고서, 인프라 담당",
       works: [
         {
           title: "멀티테넌트 수집 플랫폼 설계, 운영",
@@ -84,7 +84,7 @@ export const resume: Resume = {
   projects: [
     {
       ...portfolioHead("hapbang"),
-      description: "인플루언서 합동 방송(합방) 섭외와 강의 판매를 포인트로 거래하는 플랫폼",
+      description: "인플루언서 출연 요청 중개와 강의 판매를 포인트로 거래하는 플랫폼\n 강의 거래 모듈, 서비스 간 HTTP/Kafka 연동, k3s 인프라와 관측성, 프론트엔드 담당",
       works: [
         {
           title: "강의 모듈, 서비스 간 연동 설계, 인프라 구축, FE",
@@ -100,7 +100,7 @@ export const resume: Resume = {
     },
     {
       ...portfolioHead("sidecar"),
-      description: "Claude Code 패널에서 AI 에이전트의 질문에 버튼으로 답하고, 세션 요약을 보여 주는 플러그인",
+      description: "Claude Code 패널에서 AI 에이전트의 질문에 버튼으로 답하고 세션 요약을 보여 주는 플러그인",
       works: [
         {
           title: "플러그인 단독 설계, 개발",

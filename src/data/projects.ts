@@ -21,7 +21,7 @@ export const projects: Project[] = [
     subtitle: "인브릿지",
     period: "2025. 06 - 2026. 07",
     description:
-      "보안 로그를 수집/분석해 AI 보고서를 만드는 B2B SaaS. 7명 팀(백엔드 4명)에서 수집 플랫폼, 코어 백엔드, AI 보고서, 인프라 담당",
+      "보안 로그를 수집/분석해 AI 보고서를 만드는 B2B SaaS\n수집 플랫폼, 코어 백엔드, AI 보고서, 인프라 담당",
     links: [],
   },
   {
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     subtitle: "K-Digital Training 5인 팀 프로젝트, 우수상",
     period: "2026. 10 - 2026. 11",
     description:
-      "인플루언서 출연 요청 중개와 강의 판매를 포인트로 거래하는 플랫폼. 강의 거래 모듈, 서비스 간 HTTP/Kafka 연동, k3s 인프라와 관측성, 프론트엔드 담당",
+      "인플루언서 출연 요청 중개와 강의 판매를 포인트로 거래하는 플랫폼\n 강의 거래 모듈, 서비스 간 HTTP/Kafka 연동, k3s 인프라와 관측성, 프론트엔드 담당",
     links: [
       { label: "서비스", href: "https://hapbang.duckdns.org/" },
       { label: "GitHub", href: "https://github.com/prgrms-be-adv-devcourse/beadv8_8_LMS_BE/" },
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     subtitle: "개인 오픈소스 프로젝트",
     period: "2026. 10 - now",
     description:
-      "Claude Code 패널에서 AI 에이전트의 질문에 버튼으로 답하고 세션 요약을 보여 주는 플러그인. 단독 개발, 합방 팀원 3명이 사용",
+      "Claude Code 패널에서 AI 에이전트의 질문에 버튼으로 답하고 세션 요약을 보여 주는 플러그인",
     links: [{ label: "GitHub", href: "https://github.com/kaameo-lab/sidecar" }],
   },
 ];

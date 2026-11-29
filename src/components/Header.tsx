@@ -17,7 +17,7 @@ export default function Header() {
     <header className="site-header no-print">
       <div className="container">
         <Link href="/" className="brand">
-          kaameo<span>.log</span>
+          kaameo
         </Link>
         <nav aria-label="메뉴" className="site-nav">
           {NAV.map((item) => {

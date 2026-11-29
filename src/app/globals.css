@@ -1088,6 +1088,7 @@ img {
   border-left: 2px solid var(--accent);
   font-size: 15px;
   color: var(--muted);
+  white-space: pre-line;
 }
 
 /* Skills: 분류는 왼쪽, 기술은 쉼표로 이은 글자 한 줄(resume.html과 같은 모양). */

@@ -1,6 +1,6 @@
 // 사이트 전역 설정.
 export const site = {
-  title: "kaameo.log",
+  title: "kaameo",
   url: "https://kaameo.github.io",
   author: "홍진수",
   description: "백엔드 배운 것들을 기록합니다.",
