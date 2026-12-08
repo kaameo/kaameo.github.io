@@ -31,10 +31,7 @@ export const projects: Project[] = [
     period: "2026. 10 - 2026. 11",
     description:
       "인플루언서 출연 요청 중개와 강의 판매를 포인트로 거래하는 플랫폼\n 강의 거래 모듈, 서비스 간 HTTP/Kafka 연동, k3s 인프라와 관측성, 프론트엔드 담당",
-    links: [
-      { label: "서비스", href: "https://hapbang.duckdns.org/" },
-      { label: "GitHub", href: "https://github.com/prgrms-be-adv-devcourse/beadv8_8_LMS_BE/" },
-    ],
+    links: [{ label: "GitHub", href: "https://github.com/prgrms-be-adv-devcourse/beadv8_8_LMS_BE/" }],
   },
   {
     slug: "sidecar",
