@@ -17,6 +17,16 @@
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 글자 크기 토큰: 전 페이지가 같은 계층을 공유한다(모바일은 @media에서 제목 계열만 한 단계 낮춘다). */
+  --text-display: 36px;
+  --text-title: 32px;
+  --text-h2: 24px;
+  --text-h3: 20px;
+  --text-sub: 18px;
+  --text-base: 16px;
+  --text-sm: 14px;
+  --text-mono: 13px;
+  --text-xs: 12px;
   --max: 960px;
   /* 레이아웃 폭: 좌우 여백, Portfolio 사이드바 영역(본문 왼쪽), 사이드바 목록과 세로선 사이, 본문 위 여백 */
   --gutter: 24px;
@@ -65,7 +75,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -112,7 +122,7 @@ img {
 .brand {
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 18px;
+  font-size: var(--text-sub);
   transition: opacity 0.15s ease;
 }
 
@@ -128,7 +138,7 @@ img {
   margin-left: auto;
   display: flex;
   gap: 24px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .site-nav a {
@@ -216,7 +226,7 @@ img {
 
 .page-title {
   margin: 0;
-  font-size: 32px;
+  font-size: var(--text-title);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -232,12 +242,12 @@ img {
 
 .section-head h2 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 
 .section-head a {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -250,7 +260,7 @@ img {
 .compact-item time,
 .post-item time {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-mono);
   color: var(--muted);
 }
 
@@ -264,7 +274,7 @@ img {
   border-radius: 8px;
   background: var(--fg);
   color: var(--bg);
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -297,7 +307,7 @@ img {
 /* 문구의 \n에서 줄을 바꾸고, 폭이 좁아 더 접힐 때도 한글 단어 중간이 아니라 띄어쓰기에서 접는다. */
 .hero h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: var(--text-display);
   line-height: 1.3;
   letter-spacing: -0.025em;
   white-space: pre-line;
@@ -307,7 +317,7 @@ img {
 
 .hero p {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--text-sub);
   color: var(--muted);
 }
 
@@ -316,7 +326,7 @@ img {
   flex-wrap: wrap;
   gap: 8px 24px;
   margin-top: 8px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .hero-links a {
@@ -335,7 +345,7 @@ img {
   border: 1px solid var(--line);
   background: var(--soft);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-mono);
   color: var(--muted);
 }
 
@@ -353,7 +363,7 @@ img {
 }
 
 .compact-item time {
-  padding-top: 2px;
+  padding-top: 4px;
 }
 
 .compact-item {
@@ -361,7 +371,7 @@ img {
 }
 
 .compact-item span {
-  font-size: 17px;
+  font-size: var(--text-sub);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -391,7 +401,7 @@ img {
 }
 
 .home-books-label {
-  font-size: 17px;
+  font-size: var(--text-sub);
   font-weight: 600;
   line-height: 1.2;
 }
@@ -455,7 +465,7 @@ img {
 }
 
 .list-count {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -473,7 +483,7 @@ img {
 
 .post-item h2 {
   margin: 0 0 6px;
-  font-size: 20px;
+  font-size: var(--text-h3);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.01em;
@@ -488,7 +498,7 @@ img {
 .post-item p {
   margin: 0;
   max-width: 62ch;
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--muted);
 }
 
@@ -510,7 +520,7 @@ img {
   border: 1px solid var(--line);
   border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
   transition: background-color 0.15s ease;
 }
@@ -540,7 +550,7 @@ img {
 
 .post-header h1 {
   margin: 0;
-  font-size: 40px;
+  font-size: var(--text-display);
   line-height: 1.3;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -550,7 +560,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 10px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -569,7 +579,7 @@ img {
   background: var(--soft);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 
 .post-after {
@@ -589,13 +599,13 @@ img {
   border: 1px dashed var(--line);
   border-radius: 8px;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 /* ---------- Markdown body ---------- */
 .prose {
-  font-size: 17px;
+  font-size: var(--text-base);
   line-height: 1.75;
 }
 
@@ -613,7 +623,7 @@ img {
 
 .prose h2 {
   margin: 56px 0 16px;
-  font-size: 26px;
+  font-size: var(--text-h2);
   line-height: 1.35;
   letter-spacing: -0.015em;
   scroll-margin-top: 24px;
@@ -628,7 +638,7 @@ img {
 
 .prose h3 {
   margin: 40px 0 12px;
-  font-size: 20px;
+  font-size: var(--text-h3);
   line-height: 1.4;
   scroll-margin-top: 24px;
 }
@@ -665,7 +675,7 @@ img {
   border-radius: 4px;
   background: var(--code);
   font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-size: 0.875em;
 }
 
 .prose img {
@@ -680,7 +690,7 @@ img {
   display: block;
   margin: -16px 0 24px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
@@ -712,7 +722,7 @@ img {
   overflow-x: auto;
   margin: 0 0 24px;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: var(--text-sm);
 }
 
 .prose th,
@@ -765,7 +775,7 @@ img {
 
 .figure .figure-title {
   margin: 0 0 10px;
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.5;
 }
@@ -773,7 +783,7 @@ img {
 .figure .figure-note {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
@@ -792,7 +802,7 @@ img {
   padding: 6px 8px 6px 16px;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -821,7 +831,7 @@ img {
   overflow-x: auto;
   background: transparent !important;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.7;
 }
 
@@ -884,7 +894,7 @@ img {
 
 .profile-role {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -904,7 +914,7 @@ img {
 .profile-doc-type {
   margin-right: -0.3em;
   padding-bottom: 4px;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 700;
   letter-spacing: 0.3em;
   white-space: nowrap;
@@ -913,7 +923,7 @@ img {
 /* 연락처 한 줄(Email // GitHub // Blog): 굵은 라벨, 주소, //. 위 간격은 헤더 gap(8px)과 더해 resume.html의 18px. */
 .profile-contact {
   margin: 10px 0 0;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .contact-item {
@@ -977,11 +987,11 @@ img {
   margin: 0 0 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
-  font-size: 22px;
+  font-size: var(--text-h2);
   font-weight: 700;
   line-height: 1.35;
   /* resume.html처럼 대문자에 자간을 넓힌다. */
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -1006,7 +1016,7 @@ img {
 
 .title-meta {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -1029,20 +1039,20 @@ img {
 .item-head h2,
 .item-head h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--text-sub);
   font-weight: 600;
 }
 
-/* Resume의 회사·프로젝트 이름과 Portfolio의 Project 이름(ItemHead의 large)은 아래 업무·Case 제목(16px 반굵게)보다 확실히 크고 굵게 둬서 먼저 눈에 들어오게 한다. */
+/* Resume의 회사·프로젝트 이름과 Portfolio의 Project 이름(ItemHead의 large)은 아래 업무·Case 제목보다 크고 굵게 둔다. */
 .item-head .item-name {
-  font-size: 20px;
+  font-size: var(--text-h3);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .item-sub {
   margin-left: 8px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--muted);
 }
@@ -1058,7 +1068,7 @@ img {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0 12px;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .work-head {
@@ -1074,14 +1084,14 @@ img {
 
 .work-head h5 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--text-sub);
   font-weight: 600;
 }
 
 /* 기술 스택·태그: Resume 업무 영역 제목 옆, Case 상세 머리 끝 */
 .resume-tags,
 .pd-tags {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -1105,13 +1115,14 @@ img {
   color: var(--muted);
 }
 
-/* 본문 글씨는 Summary, 불릿, 한 줄 설명, Skills, Education 아래 줄 모두 15px로 맞춘다. 인쇄(89%)에서 10pt가 되어 resume.html과 같다. */
+/* 본문 글씨는 전 페이지 공통 --text-base(16px)로 맞추고, 목록형 문서는 행간만 1.65로 단정하게 둔다. 인쇄는 .print-doc zoom으로 A4에 맞춘다. */
 .resume-bullets {
   margin: 4px 0 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 15px;
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 /* 회사·프로젝트 이름 아래 한 줄 설명(Resume와 Portfolio 요약). 강조색 세로선으로 아래 불릿·Case 목록과 구별한다. */
@@ -1119,7 +1130,8 @@ img {
   margin: 6px 0 0;
   padding-left: 12px;
   border-left: 2px solid var(--accent);
-  font-size: 15px;
+  font-size: var(--text-base);
+  line-height: 1.65;
   color: var(--muted);
   white-space: pre-line;
 }
@@ -1139,12 +1151,13 @@ img {
 }
 
 .skill-group {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .skill-items {
-  font-size: 15px;
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 .resume-entries {
@@ -1156,8 +1169,9 @@ img {
 /* 학과·졸업 같은 한 줄 설명은 resume.html처럼 굵게. */
 .resume-entry-detail {
   margin: 2px 0 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
+  line-height: 1.65;
 }
 
 /* ---------- Portfolio ---------- */
@@ -1214,7 +1228,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 /* 인쇄 전용 페이지로 가는 링크. 목록 아래 가는 선 밑에 두고, 색은 목록 링크와 같다. */
@@ -1222,7 +1236,7 @@ img {
   flex: none;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .pf-nav a,
@@ -1252,7 +1266,7 @@ img {
 .pf-nav .pf-nav-case {
   padding: 3px 0 3px 12px;
   border-left: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
@@ -1260,7 +1274,7 @@ img {
 .pf-nav .pf-nav-group {
   padding: 9px 0 3px 12px;
   border-left: 1px solid var(--line);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -1278,7 +1292,7 @@ img {
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -1305,7 +1319,7 @@ img {
 
 .pf-group-label {
   margin: 0 0 10px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -1317,7 +1331,8 @@ img {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 15px;
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 .pf-cases a {
@@ -1353,7 +1368,8 @@ img {
 /* Case 상세 제목 아래 핵심 성과. 제목은 짧은 주제 이름이고, 무엇을 어떻게 해서 어떤 결과를 냈는지는 이 불릿이 맡는다. */
 .pd-highlights {
   margin: 4px 0 0;
-  font-size: 17px;
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 .pd-tags {
@@ -1372,7 +1388,7 @@ img {
 /* 어느 Project의 Case인지, 기간(.period, 고정폭), 내 역할. 회색. */
 .pd-kicker {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -1383,7 +1399,7 @@ img {
 
 .pd-header h1 {
   margin: 0;
-  font-size: 38px;
+  font-size: var(--text-display);
   line-height: 1.3;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -1440,13 +1456,13 @@ img {
 }
 
 .book-title {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.4;
 }
 
 .book-author {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -1471,24 +1487,24 @@ img {
 
 .book-header-info h1 {
   margin: 0 0 4px;
-  font-size: 32px;
+  font-size: var(--text-title);
   line-height: 1.3;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .book-header-author {
-  font-size: 16px;
+  font-size: var(--text-base);
 }
 
 .book-header-date {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .book-header-info a {
   width: fit-content;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--accent);
 }
 
@@ -1519,7 +1535,7 @@ img {
 
 .notfound h1 {
   margin: 16px 0 0;
-  font-size: 24px;
+  font-size: var(--text-h2);
   line-height: 1.4;
 }
 
@@ -1543,7 +1559,7 @@ img {
   height: 44px;
   padding: 0 20px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .btn-solid {
@@ -1562,6 +1578,14 @@ img {
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 640px) {
+  :root {
+    --text-display: 28px;
+    --text-title: 26px;
+    --text-h2: 22px;
+    --text-h3: 18px;
+    --text-sub: 17px;
+  }
+
   .site-header .container {
     padding-top: 10px;
   }
@@ -1585,27 +1609,10 @@ img {
     padding-top: 32px;
   }
 
-  .page-title {
-    font-size: 26px;
-  }
-
-  .hero h1 {
-    font-size: 28px;
-  }
-
-  .post-header h1,
-  .pd-header h1 {
-    font-size: 28px;
-  }
-
   .post-item {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     padding: 22px 0;
-  }
-
-  .post-item h2 {
-    font-size: 18px;
   }
 
   .book-grid {
@@ -1620,14 +1627,6 @@ img {
 
   .book-header-cover {
     width: 140px;
-  }
-
-  .book-header-info h1 {
-    font-size: 26px;
-  }
-
-  .item-head .item-name {
-    font-size: 18px;
   }
 
   .skill-list {
@@ -1647,10 +1646,14 @@ img {
     width: 84px;
   }
 
-  /* 좁은 화면에서는 연락처를 한 항목씩 줄을 바꾸고 //를 뺀다. */
+  /* 좁은 화면에서는 연락처를 한 항목씩 줄을 바꾸고 //를 뺀다. 사진이 옆에 붙어 폭이 좁을 때도 넘치지 않게 줄바꿈을 허용한다. */
   .profile-contact {
     display: flex;
     flex-direction: column;
+  }
+
+  .contact-item {
+    white-space: normal;
   }
 
   .contact-sep {
@@ -1723,10 +1726,10 @@ img {
     break-after: avoid;
   }
 
-  /* 인쇄 문서(Resume, Portfolio 요약, 인쇄 전용 Portfolio)는 화면을 그대로 89%로 줄여 찍는다. 화면 본문 15px이 10pt(resume.html과 같은 크기)가 되고
+  /* 인쇄 문서(Resume, Portfolio 요약, 인쇄 전용 Portfolio)는 화면을 그대로 84%로 줄여 찍는다. 화면 본문 16px이 약 10pt가 되고
      Resume는 A4 두 장에 들어간다. 크기·간격을 인쇄에서 따로 바꾸지 않아야 PDF가 화면과 같은 비율로 보인다. 링크는 PDF에서도 눌린다. */
   .print-doc {
-    zoom: 0.89;
+    zoom: 0.84;
   }
 
   .pf-print-case {
