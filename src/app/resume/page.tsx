@@ -50,7 +50,7 @@ function Entries({ entries }: { entries: Entry[] }) {
 export default function ResumePage() {
   return (
     <div className="resume print-doc">
-      <ProfileHeader />
+      <ProfileHeader photo="/resume-photo.jpg" />
 
       <section className="titled-section">
         <h2>Summary</h2>

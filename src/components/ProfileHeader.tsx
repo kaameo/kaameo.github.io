@@ -21,9 +21,9 @@ function ContactValue({ item }: { item: ContactItem }) {
   return item.href.startsWith("/") ? <Link href={item.href}>{item.text}</Link> : <a href={item.href}>{item.text}</a>;
 }
 
-export default function ProfileHeader({ docType }: { docType?: string }) {
-  return (
-    <header className="profile-header">
+export default function ProfileHeader({ docType, photo }: { docType?: string; photo?: string }) {
+  const body = (
+    <>
       <p className="profile-role">{resume.role}</p>
       <div className="profile-name-line">
         <h1 className="page-title">{resume.name}</h1>
@@ -43,6 +43,19 @@ export default function ProfileHeader({ docType }: { docType?: string }) {
           </Fragment>
         ))}
       </p>
+    </>
+  );
+
+  if (!photo) {
+    return <header className="profile-header">{body}</header>;
+  }
+
+  return (
+    <header className="profile-header profile-header-with-photo">
+      <div className="profile-header-body">{body}</div>
+      <div className="profile-photo">
+        <img src={photo} alt={`${resume.name} 증명사진`} width={104} height={134} />
+      </div>
     </header>
   );
 }

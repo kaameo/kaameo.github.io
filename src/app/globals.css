@@ -14,8 +14,8 @@
   --chart-3: #1baf7a;
   --chart-4: #eda100;
   --font-body:
-    "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
-    sans-serif;
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --max: 960px;
   /* 레이아웃 폭: 좌우 여백, Portfolio 사이드바 영역(본문 왼쪽), 사이드바 목록과 세로선 사이, 본문 위 여백 */
@@ -849,6 +849,39 @@ img {
   gap: 8px;
 }
 
+.profile-header-with-photo {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.profile-header-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-photo {
+  flex: none;
+  width: 104px;
+  aspect-ratio: 35 / 45;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .profile-role {
   margin: 0;
   font-size: 14px;
@@ -1604,6 +1637,14 @@ img {
   .skill-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+
+  .profile-header-with-photo {
+    gap: 16px;
+  }
+
+  .profile-photo {
+    width: 84px;
   }
 
   /* 좁은 화면에서는 연락처를 한 항목씩 줄을 바꾸고 //를 뺀다. */
