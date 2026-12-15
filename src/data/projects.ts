@@ -28,7 +28,7 @@ export const projects: Project[] = [
     slug: "hapbang",
     title: "합방",
     subtitle: "K-Digital Training 5인 팀 프로젝트, 우수상",
-    period: "2026. 10 - 2026. 11",
+    period: "2026. 09 - 2026. 11",
     description:
       "인플루언서 출연 요청 중개와 강의 판매를 포인트로 거래하는 플랫폼\n 강의 거래 모듈, 서비스 간 HTTP/Kafka 연동, k3s 인프라와 관측성, 프론트엔드 담당",
     links: [{ label: "GitHub", href: "https://github.com/prgrms-be-adv-devcourse/beadv8_8_LMS_BE/" }],
