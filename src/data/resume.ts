@@ -127,6 +127,7 @@ export const resume: Resume = {
 
   // 직무 관련 교육 및 자격증
   training: [
+    { name: "정보처리기사", subtitle: "한국산업인력공단", period: "2026. 12" },
     { name: "프로그래머스 데브코스 백엔드 심화 8기", subtitle: "K-Digital Training", period: "2026. 09 - 2026. 11" },
     { name: "SQLD (SQL 개발자)", subtitle: "한국데이터산업진흥원", period: "2025. 04" },
   ],
