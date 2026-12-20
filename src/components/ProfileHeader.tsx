@@ -54,7 +54,7 @@ export default function ProfileHeader({ docType, photo }: { docType?: string; ph
     <header className="profile-header profile-header-with-photo">
       <div className="profile-header-body">{body}</div>
       <div className="profile-photo">
-        <img src={photo} alt={`${resume.name} 증명사진`} width={104} height={134} />
+        <img src={photo} alt={`${resume.name} 증명사진`} width={112} height={144} />
       </div>
     </header>
   );

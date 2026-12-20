@@ -874,10 +874,11 @@ img {
   gap: 8px;
 }
 
+/* 테두리(1px × 2)를 뺀 내부 이미지 크기가 정확히 112×144(35:45 정수 배수)가 되도록 고정해 1x 화면 서브픽셀 보간을 없앤다. */
 .profile-photo {
   flex: none;
-  width: 104px;
-  aspect-ratio: 35 / 45;
+  width: 114px;
+  height: 146px;
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: hidden;
@@ -1643,7 +1644,8 @@ img {
   }
 
   .profile-photo {
-    width: 84px;
+    width: 93px;
+    height: 119px;
   }
 
   /* 좁은 화면에서는 연락처를 한 항목씩 줄을 바꾸고 //를 뺀다. 사진이 옆에 붙어 폭이 좁을 때도 넘치지 않게 줄바꿈을 허용한다. */
