@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PostList from "@/components/PostList";
 import { getAllPosts } from "@/lib/posts";
+import { buildPageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Params = { page: string };
@@ -22,7 +23,12 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { page } = await params;
-  return { title: `Post · ${page}페이지` };
+  return buildPageMetadata({
+    title: `Post · ${page}페이지`,
+    description: `백엔드 엔지니어 ${site.author}(${site.title})의 기술 글 목록 ${page}페이지.`,
+    path: `/posts/page/${page}/`,
+    robots: { index: false, follow: true },
+  });
 }
 
 export default async function PostsPageN({ params }: { params: Promise<Params> }) {

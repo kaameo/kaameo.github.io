@@ -1,9 +1,15 @@
 // 사이트 전역 설정.
 export const site = {
   title: "kaameo",
+  defaultTitle: "kaameo — 홍진수 | 백엔드 엔지니어",
   url: "https://kaameo.github.io",
   author: "홍진수",
-  description: "백엔드 배운 것들을 기록합니다.",
+  alternateNames: ["kaameo", "홍진수", "Jinsu Hong", "Hong Jinsu"],
+  description:
+    "백엔드 엔지니어 홍진수(kaameo)의 기술 블로그와 포트폴리오. Go, Java/Spring Boot, NestJS, PostgreSQL, Kafka, Kubernetes 기반 분산 시스템 설계와 장애 복구 경험을 기록합니다.",
+  locale: "ko_KR",
+  language: "ko-KR",
+  ogImage: "/og-image.png",
   github: "https://github.com/kaameo",
   email: "kaameo12@gmail.com",
   postsPerPage: 10,

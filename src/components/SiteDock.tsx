@@ -8,7 +8,7 @@ export default function SiteDock() {
   return (
     <div className="site-dock no-print">
       <PrintButton />
-      <a href={site.github} className="icon-btn" aria-label="GitHub" title="GitHub">
+      <a href={site.github} rel="me" className="icon-btn" aria-label="GitHub" title="GitHub">
         <GitHubIcon />
       </a>
       <ThemeToggle />

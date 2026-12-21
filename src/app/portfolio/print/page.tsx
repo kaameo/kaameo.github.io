@@ -6,7 +6,8 @@ import { getCasesInReadingOrder, portfolioTitle } from "@/lib/portfolio";
 // 요약 페이지와 내용이 겹치므로 검색에는 싣지 않는다.
 export const metadata: Metadata = {
   title: { absolute: portfolioTitle },
-  robots: { index: false },
+  alternates: { canonical: "/portfolio/" },
+  robots: { index: false, follow: false },
 };
 
 // 인쇄 전용 Portfolio: 첫 장은 요약(머리 + 목차), 그 뒤로 모든 Case 전문을 요약과 같은 순서로 한 장씩 이어 붙인다.

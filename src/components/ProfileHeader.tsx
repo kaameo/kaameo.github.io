@@ -18,7 +18,12 @@ const contacts: ContactItem[] = [
 
 function ContactValue({ item }: { item: ContactItem }) {
   if (!item.href) return item.text;
-  return item.href.startsWith("/") ? <Link href={item.href}>{item.text}</Link> : <a href={item.href}>{item.text}</a>;
+  if (item.href.startsWith("/")) return <Link href={item.href}>{item.text}</Link>;
+  return (
+    <a href={item.href} rel={item.href === site.github ? "me" : undefined}>
+      {item.text}
+    </a>
+  );
 }
 
 export default function ProfileHeader({ docType, photo }: { docType?: string; photo?: string }) {

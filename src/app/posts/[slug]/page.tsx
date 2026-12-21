@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Comments from "@/components/Comments";
+import JsonLd from "@/components/JsonLd";
 import { getAllPosts, getPost, getPostSlugs } from "@/lib/posts";
 import { loadPostBody } from "@/lib/mdx";
 import { formatDot, formatLong } from "@/lib/date";
+import { absoluteUrl, buildPageMetadata, postJsonLd } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -17,11 +19,19 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  return {
+  const primaryImage = post.image ?? post.images[0];
+  return buildPageMetadata({
     title: post.title,
     description: post.summary,
-    openGraph: { type: "article", title: post.title, description: post.summary, publishedTime: post.date },
-  };
+    path: `/posts/${post.slug}/`,
+    markdownPath: `/posts/${post.slug}/index.md`,
+    keywords: post.tags,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.updated ?? post.date,
+    tags: post.tags,
+    image: primaryImage ? { url: absoluteUrl(primaryImage), alt: post.title } : undefined,
+  });
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
@@ -35,6 +45,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
   return (
     <>
+      <JsonLd data={postJsonLd(post)} />
       <article>
         <header className="post-header">
           <h1>{post.title}</h1>

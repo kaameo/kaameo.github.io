@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import ArrowLink from "@/components/ArrowLink";
 import ItemHead from "@/components/ItemHead";
+import JsonLd from "@/components/JsonLd";
 import MarkdownList from "@/components/MarkdownList";
 import ProfileHeader from "@/components/ProfileHeader";
 import { resume, type Entry, type ResumeEntry, type Work } from "@/data/resume";
+import { buildPageMetadata, resumeJsonLd } from "@/lib/seo";
 
 // 인쇄 창에서 "PDF로 저장"하면 페이지 제목이 파일 이름이 되므로 사이트 이름을 붙이지 않는다.
-export const metadata: Metadata = { title: { absolute: `${resume.name} 이력서` } };
+export const metadata: Metadata = buildPageMetadata({
+  title: { absolute: `${resume.name} 이력서` },
+  description: `백엔드 엔지니어 ${resume.name} 이력서 — Go, Java/Spring Boot, NestJS, PostgreSQL, Kafka, AWS EKS 경력과 프로젝트, 기술 스택.`,
+  path: "/resume/",
+  markdownPath: "/resume.md",
+  keywords: [resume.name, resume.role, ...resume.skills.flatMap((g) => g.items)],
+  type: "profile",
+});
 
 // 업무 영역: 제목 옆에 기술 스택, 아래에 불릿.
 function Works({ works }: { works: Work[] }) {
   return works.map((work) => (
     <div key={work.title} className="work">
       <div className="work-head">
-        <h5>{work.title}</h5>
+        <h4>{work.title}</h4>
         <span className="resume-tags">{work.stack}</span>
       </div>
       <MarkdownList items={work.items} className="resume-bullets" />
@@ -50,6 +59,7 @@ function Entries({ entries }: { entries: Entry[] }) {
 export default function ResumePage() {
   return (
     <div className="resume print-doc">
+      <JsonLd data={resumeJsonLd()} />
       <ProfileHeader photo="/resume-photo.jpg" />
 
       <section className="titled-section">

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { projects, type Project } from "@/data/projects";
+import { cleanMdxForLlm, countWords, extractMarkdownImages, firstParagraph, stripInlineMarkdown, truncate } from "@/lib/content-text";
+import { normalizeDate } from "@/lib/date";
 import { site } from "@/lib/site";
 
 const PORTFOLIO_DIR = path.join(process.cwd(), "content", "portfolio");
@@ -27,26 +29,25 @@ export type Case = {
   highlights: string[];
   // 문제 상황 → 접근 방식 → 해결 및 성과 순서가 아닌 기록(전체 구조, 회고)을 따로 묶는 작은 제목. 없으면 주요 사례다.
   group?: string;
-  // 상세 페이지 설명과 llms.txt에 쓰는 첫 문단이나 첫 목록(보통 문제 상황)
+  // 본문의 첫 문단이나 첫 목록(보통 문제 상황)
   summary: string;
+  // 검색 결과·OG·llms.txt용 핵심 성과 중심 설명. highlights가 있으면 프로젝트명과 성과를 우선 노출한다.
+  metaDescription: string;
+  // 본문에서 추출한 다이어그램·화면 이미지 경로
+  images: string[];
+  wordCount: number;
+  updated?: string;
 };
 
-// 제목·이미지·표·import 줄·컴포넌트(<Figure ... />)를 건너뛴 첫 블록을 링크와 강조 기호(<strong> 포함) 없이 한 줄로 만든다.
-// 문제 상황을 개조식으로 쓴 Case는 첫 블록이 목록이라, 목록 기호를 떼고 항목들을 이어 붙인다.
-function firstParagraph(markdown: string): string {
-  const block = markdown
-    .split(/\n\s*\n/)
-    .map((b) => b.trim())
-    .find((b) => b && !/^(#|!\[|\||import |export |<)/.test(b));
-  return (block ?? "")
-    .replace(/^- /gm, "")
-    .replace(/<\/?[a-z]+>/g, "")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[`*]/g, "")
-    .replace(/\s+/g, " ");
-}
-
 const strings = (value: unknown): string[] => (Array.isArray(value) ? value.map(String) : []);
+
+function buildCaseMetaDescription(projectTitle: string, highlights: string[], summary: string): string {
+  if (highlights.length > 0) {
+    const plain = highlights.map(stripInlineMarkdown).join(" · ");
+    return truncate(`${projectTitle} — ${plain}`, 160);
+  }
+  return truncate(`${projectTitle} — ${summary}`, 160);
+}
 
 function readCase(file: string): Case {
   const raw = fs.readFileSync(path.join(PORTFOLIO_DIR, file), "utf8");
@@ -54,6 +55,8 @@ function readCase(file: string): Case {
   const project = projects.find((p) => p.slug === data.project);
   // 오타로 Case가 조용히 사라지지 않게 빌드를 멈춘다.
   if (!project) throw new Error(`content/portfolio/${file}: project "${data.project}"가 src/data/projects.ts에 없습니다.`);
+  const highlights = strings(data.highlights);
+  const summary = firstParagraph(content);
   return {
     slug: file.replace(/\.mdx$/, ""),
     title: String(data.title ?? ""),
@@ -61,9 +64,13 @@ function readCase(file: string): Case {
     order: Number(data.order ?? 0),
     tags: strings(data.tags),
     role: data.role ? String(data.role) : undefined,
-    highlights: strings(data.highlights),
+    highlights,
     group: data.group ? String(data.group) : undefined,
-    summary: firstParagraph(content),
+    summary,
+    metaDescription: buildCaseMetaDescription(project.title, highlights, summary),
+    images: extractMarkdownImages(content),
+    wordCount: countWords(content),
+    updated: data.updated ? normalizeDate(data.updated) : undefined,
   };
 }
 
@@ -110,4 +117,17 @@ export function getPortfolio(): { project: Project; groups: CaseGroup<Case>[] }[
 // 요약과 같은 순서로 펼친 모든 Case(인쇄 전용 페이지에서 Case 전문을 이어 붙이는 순서).
 export function getCasesInReadingOrder(): Case[] {
   return getPortfolio().flatMap(({ groups }) => groups.flatMap((group) => group.cases));
+}
+
+// 프로젝트명과 사례 제목을 합친 표시 이름. 사례 제목이 이미 프로젝트명으로 시작하면 중복을 피한다.
+export function caseFullTitle(item: Pick<Case, "title" | "project">, separator = " — "): string {
+  return item.title.startsWith(item.project.title) ? item.title : `${item.project.title}${separator}${item.title}`;
+}
+
+// llms-full.txt와 .md 엔드포인트용 정제 본문.
+export function getCaseMarkdown(slug: string): string | undefined {
+  const file = path.join(PORTFOLIO_DIR, `${slug}.mdx`);
+  if (!fs.existsSync(file)) return undefined;
+  const { content } = matter(fs.readFileSync(file, "utf8"));
+  return cleanMdxForLlm(content);
 }

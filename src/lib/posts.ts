@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { cleanMdxForLlm, countWords, extractMarkdownImages } from "./content-text";
 import { normalizeDate } from "./date";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
@@ -9,9 +10,13 @@ export type PostMeta = {
   slug: string;
   title: string;
   date: string;
+  updated?: string;
   summary: string;
   tags: string[];
   readingMinutes: number;
+  wordCount: number;
+  image?: string;
+  images: string[];
 };
 
 // 글은 content/posts/<slug>.mdx 한 파일이다. 그 글에서만 쓰는 컴포넌트가 있으면 content/posts/<slug>/ 폴더에
@@ -57,13 +62,20 @@ function readPost({ slug, file, folder }: PostSource): Post | null {
   const { data, content } = matter(raw);
   const draft = Boolean(data.draft);
   if (draft && !DEV) return null;
+  const images = extractMarkdownImages(content);
+  const updated = data.updated ? normalizeDate(data.updated) : undefined;
+  const image = data.image ? String(data.image) : undefined;
   return {
     slug,
     title: String(data.title ?? ""),
     date: normalizeDate(data.date),
+    updated,
     summary: String(data.summary ?? ""),
-    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    tags: Array.isArray(data.tags) ? data.tags.map(String).filter(Boolean) : [],
     readingMinutes: readingMinutes(content),
+    wordCount: countWords(content),
+    image,
+    images,
     draft,
     folder,
   };
@@ -95,4 +107,13 @@ export function getPostSlugs(): string[] {
 
 export function getPost(slug: string): Post | undefined {
   return loadPosts().find((p) => p.slug === slug);
+}
+
+// llms-full.txt와 .md 엔드포인트용 정제 본문. 목록 페이지 번들에 끼지 않도록 필요할 때만 읽는다.
+export function getPostMarkdown(slug: string): string | undefined {
+  const source = listSources().find((s) => s.slug === slug);
+  if (!source) return undefined;
+  const { data, content } = matter(fs.readFileSync(source.file, "utf8"));
+  if (data.draft && !DEV) return undefined;
+  return cleanMdxForLlm(content);
 }

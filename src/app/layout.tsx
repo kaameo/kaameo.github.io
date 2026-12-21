@@ -8,10 +8,60 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s | ${site.title}` },
+  title: { default: site.defaultTitle, template: `%s | ${site.title}` },
   description: site.description,
-  alternates: { types: { "application/rss+xml": "/rss.xml" } },
-  openGraph: { siteName: site.title, locale: "ko_KR", type: "website" },
+  authors: [{ name: site.author, url: site.url }],
+  creator: site.author,
+  publisher: site.author,
+  category: "technology",
+  keywords: [
+    "홍진수",
+    "kaameo",
+    "백엔드 엔지니어",
+    "Backend Engineer",
+    "Go",
+    "Java",
+    "Spring Boot",
+    "NestJS",
+    "PostgreSQL",
+    "Kafka",
+    "Kubernetes",
+    "AWS EKS",
+    "분산 시스템",
+    "기술 블로그",
+  ],
+  alternates: {
+    types: {
+      "application/rss+xml": "/rss.xml",
+      "text/plain": "/llms.txt",
+    },
+  },
+  openGraph: {
+    siteName: site.title,
+    locale: site.locale,
+    type: "website",
+    url: `${site.url}/`,
+    title: site.defaultTitle,
+    description: site.description,
+    images: [{ url: site.ogImage, width: 1200, height: 630, alt: site.defaultTitle }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.defaultTitle,
+    description: site.description,
+    images: [site.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 // 첫 화면이 그려지기 전에 저장된 테마(없으면 라이트)를 <html>에 적용해 깜빡임을 막는다.

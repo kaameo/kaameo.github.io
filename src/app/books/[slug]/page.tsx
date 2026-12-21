@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Comments from "@/components/Comments";
+import JsonLd from "@/components/JsonLd";
 import { getAllBooks, getBook, storeName } from "@/lib/books";
 import { loadBookBody } from "@/lib/mdx";
 import { formatLong } from "@/lib/date";
+import { absoluteUrl, bookReviewJsonLd, buildPageMetadata } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -19,7 +21,20 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const book = getBook((await params).slug);
   if (!book) return {};
-  return { title: book.title, description: `${book.author} 「${book.title}」 감상평` };
+  const description = book.summary
+    ? `${book.author} 「${book.title}」 감상평 — ${book.summary}`
+    : `${book.author} 「${book.title}」 감상평`;
+  return buildPageMetadata({
+    title: book.title,
+    ogTitle: `${book.title} 감상평`,
+    description,
+    path: `/books/${book.slug}/`,
+    markdownPath: `/books/${book.slug}/index.md`,
+    keywords: [book.title, book.author, "감상평", "기술 서적"],
+    type: "article",
+    publishedTime: book.date,
+    image: { url: absoluteUrl(book.cover), alt: `${book.title} 표지` },
+  });
 }
 
 export default async function BookPage({ params }: { params: Promise<Params> }) {
@@ -30,6 +45,7 @@ export default async function BookPage({ params }: { params: Promise<Params> }) 
 
   return (
     <>
+      <JsonLd data={bookReviewJsonLd(book)} />
       <article>
         <header className="book-header">
           <img src={book.cover} alt={`${book.title} 표지`} className="book-header-cover" />

@@ -1,10 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
 import { getAllBooks } from "@/lib/books";
 import { formatDot } from "@/lib/date";
+import { buildPageMetadata, homeJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: { absolute: site.defaultTitle },
+  description: site.description,
+  path: "/",
+  markdownPath: "/llms-full.txt",
+});
 
 // public/profile.jpg를 넣으면 사진이 보이고, 없으면 자리 표시가 나온다.
 const hasProfilePhoto = fs.existsSync(path.join(process.cwd(), "public", "profile.jpg"));
@@ -16,18 +26,21 @@ export default function HomePage() {
 
   return (
     <div className="home">
+      <JsonLd data={homeJsonLd()} />
       <section className="hero">
         <div className="hero-text">
           <h1>{site.hero.greeting}</h1>
           <p>{site.hero.intro}</p>
           <div className="hero-links">
             <Link href="/resume/">Resume →</Link>
-            <a href={site.github}>GitHub ↗</a>
+            <a href={site.github} rel="me">
+              GitHub ↗
+            </a>
           </div>
         </div>
         <div className="profile">
           {hasProfilePhoto ? (
-            <img src="/profile.jpg" alt={`${site.author} 프로필 사진`} />
+            <img src="/profile.jpg" alt={`${site.author} 프로필 사진`} width={600} height={600} />
           ) : (
             <span>[사진]</span>
           )}

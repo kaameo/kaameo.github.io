@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { cleanMdxForLlm, countWords, firstParagraph, truncate } from "./content-text";
 import { normalizeDate } from "./date";
 
 const BOOKS_DIR = path.join(process.cwd(), "content", "books");
@@ -13,11 +14,13 @@ export type Book = {
   cover: string;
   date: string;
   link: string;
+  summary: string;
+  wordCount: number;
 };
 
 function readBook(file: string): Book | null {
   const raw = fs.readFileSync(path.join(BOOKS_DIR, file), "utf8");
-  const { data } = matter(raw);
+  const { data, content } = matter(raw);
   if (data.draft) return null;
 
   const cover = String(data.cover ?? "");
@@ -33,6 +36,8 @@ function readBook(file: string): Book | null {
     cover,
     date: normalizeDate(data.date),
     link: String(data.link ?? ""),
+    summary: truncate(firstParagraph(content), 160),
+    wordCount: countWords(content),
   };
 }
 
@@ -51,6 +56,15 @@ export function getAllBooks(): Book[] {
 
 export function getBook(slug: string): Book | undefined {
   return getAllBooks().find((b) => b.slug === slug);
+}
+
+// llms-full.txt와 .md 엔드포인트용 정제 본문.
+export function getBookMarkdown(slug: string): string | undefined {
+  const file = path.join(BOOKS_DIR, `${slug}.mdx`);
+  if (!fs.existsSync(file)) return undefined;
+  const { data, content } = matter(fs.readFileSync(file, "utf8"));
+  if (data.draft) return undefined;
+  return cleanMdxForLlm(content);
 }
 
 const STORES: [string, string][] = [

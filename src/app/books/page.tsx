@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { getAllBooks } from "@/lib/books";
+import { booksListJsonLd, buildPageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Book" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Book",
+  ogTitle: `Book | ${site.title}`,
+  description: `백엔드 엔지니어 ${site.author}(${site.title})가 읽은 기술 서적과 소프트웨어 공학 책 감상평 목록.`,
+  path: "/books/",
+});
 
 export default function BooksPage() {
   const books = getAllBooks();
 
   return (
     <>
+      <JsonLd data={booksListJsonLd(books)} />
       <h1 className="page-title">Book</h1>
 
       <ul className="book-grid">
