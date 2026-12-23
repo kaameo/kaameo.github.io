@@ -192,7 +192,7 @@ export function renderLlmsTxt(): string {
     `# ${site.title}`,
     `> ${site.description}`,
     [
-      `${site.author}(${aliases})는 ${resume.role}입니다. ${site.hero.intro}`,
+      `${site.author}(${aliases})는 ${resume.role}입니다. ${site.hero.intro.replace(/\n/g, " ")}`,
       `주요 기술 스택: ${skillSummary}.`,
       `전체 사이트 콘텐츠를 한 번에 읽으려면 [llms-full.txt](${absoluteUrl("/llms-full.txt")})를 참고하세요.`,
     ].join("\n\n"),

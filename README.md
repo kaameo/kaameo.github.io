@@ -83,7 +83,6 @@ import { latency } from "./data";
 | Portfolio 프로젝트 개요와 순서 | `src/data/projects.ts` |
 | Portfolio 사례(Case) | `content/portfolio/*.mdx` |
 | 사례 본문 이미지 | `public/portfolio/` |
-| Home 프로필 사진 | `public/profile.jpg` 파일을 넣으면 자동으로 보입니다 |
 
 사례 파일 하나가 Portfolio 상세 페이지 하나입니다. Portfolio 요약과 사례 상세에는 모든 사례가 담긴 사이드바가 붙습니다(`src/app/portfolio/(browse)/layout.tsx`). 요약과 모든 사례를 PDF 한 벌로 받으려면 인쇄 전용 페이지 `/portfolio/print/`를 인쇄합니다. frontmatter는 다음과 같이 씁니다.
 
