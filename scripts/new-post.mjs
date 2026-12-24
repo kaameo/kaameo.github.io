@@ -36,7 +36,7 @@ writeFileSync(
   file,
   `---
 title: ${title}
-date: "${date}"
+date: "${date}" # 공개하는 날로 바꾸기
 summary: ""
 tags: []
 draft: true
@@ -48,4 +48,4 @@ draft: true
 );
 
 console.log(`만들었습니다: content/posts/${slug}.mdx`);
-console.log("다 쓰면 draft: true 줄을 지우거나 false로 바꿔야 사이트에 나옵니다.");
+console.log("다 쓰면 draft: true 줄을 지우거나 false로 바꿔야 사이트에 나옵니다. 이때 date도 공개하는 날로 바꿔 주세요.");
