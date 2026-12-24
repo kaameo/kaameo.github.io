@@ -30,13 +30,13 @@ export function truncate(text: string, maxLength: number): string {
   return `${(lastSpace > maxLength * 0.6 ? sliced.slice(0, lastSpace) : sliced).trimEnd()}…`;
 }
 
-// 본문 마크다운 이미지(![alt](/path))에서 중복 없는 로컬 이미지 경로를 순서대로 추출한다.
+// 본문 이미지(![alt](/path)와 <Img src="/path" />)에서 중복 없는 로컬 이미지 경로를 순서대로 추출한다.
 export function extractMarkdownImages(markdown: string): string[] {
   const seen = new Set<string>();
   const images: string[] = [];
-  for (const match of markdown.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)\)/g)) {
-    const src = match[1];
-    if (!seen.has(src)) {
+  for (const match of markdown.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)\)|<Img\b[^>]*\bsrc="(\/[^"]+)"/g)) {
+    const src = match[1] ?? match[2];
+    if (src && !seen.has(src)) {
       seen.add(src);
       images.push(src);
     }
@@ -50,7 +50,10 @@ export function countWords(markdown: string): number {
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/^import .*$/gm, "")
     .replace(/^export .*$/gm, "")
-    .replace(/^<[A-Z][^>]*\/>[ \t]*$/gm, "")
+    .replace(/^<ImgRow\b[^\n>]*>[ \t]*$/gm, "")
+    .replace(/^<ImgRow\b[\s\S]*?^>[ \t]*$/gm, "")
+    .replace(/^<\/ImgRow>[ \t]*$/gm, "")
+    .replace(/^[ \t]*<[A-Z][^>]*\/>[ \t]*$/gm, "")
     .replace(/<\/?[a-z][^>]*>/gi, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -60,11 +63,20 @@ export function countWords(markdown: string): number {
 }
 
 // MDX 본문을 AI 검색·LLM 에이전트가 읽기 좋은 순수 마크다운으로 정리한다.
-// import/export와 커스텀 JSX 컴포넌트는 빼고, 내부 상대 경로는 절대 URL로 바꾼다.
+// import/export와 커스텀 JSX 컴포넌트는 빼고, <Img>는 마크다운 이미지로, 내부 상대 경로는 절대 URL로 바꾼다.
 export function cleanMdxForLlm(markdown: string): string {
   return markdown
     .replace(/^import .*$/gm, "")
     .replace(/^export .*$/gm, "")
+    .replace(/^[ \t]*<Img\b([^>]*)\/>/gm, (_, attrs: string) => {
+      const src = attrs.match(/\bsrc="([^"]+)"/)?.[1] ?? "";
+      const alt = attrs.match(/\balt="([^"]*)"/)?.[1] ?? attrs.match(/\balt='([^']*)'/)?.[1] ?? "";
+      const caption = attrs.match(/\bcaption="([^"]*)"/)?.[1] ?? attrs.match(/\bcaption='([^']*)'/)?.[1];
+      return caption ? `![${alt}](${src})\n\n*${caption}*\n` : `![${alt}](${src})`;
+    })
+    .replace(/^<ImgRow\b[^\n>]*>[ \t]*$/gm, "")
+    .replace(/^<ImgRow\b[\s\S]*?^>[ \t]*$/gm, "")
+    .replace(/^<\/ImgRow>[ \t]*$/gm, "")
     .replace(/^<[A-Z][\s\S]*?\/>[ \t]*$/gm, "")
     .replace(/<small>([\s\S]*?)<\/small>/gi, "*$1*")
     .replace(/<strong>([\s\S]*?)<\/strong>/gi, "**$1**")

@@ -747,34 +747,57 @@ img {
 
 .prose img {
   display: block;
+  margin-inline: auto;
   border-radius: 8px;
   border: 1px solid var(--line);
 }
 
-/* 이미지 문단 바로 뒤에 쓴 <small>은 그 그림의 캡션이다(빈 줄을 두고 <small>캡션</small>).
-   위 여백을 -16px로 당겨서, 문단 아래 여백 24px와 겹쳐 그림과의 간격이 8px이 된다. */
-.prose p:has(> img) + small {
-  display: block;
-  margin: -16px 0 24px;
+/* 본문 이미지·캡션(<Img>, <ImgRow>): 단일 이미지와 나란히 배치 모두 가운데 정렬한다. */
+.prose-img,
+.prose-img-group {
+  margin: 0 0 24px;
+}
+
+.prose-img-narrow img {
+  max-width: 600px;
+}
+
+.prose-img > figcaption,
+.prose-img-group > figcaption {
+  margin-top: 8px;
   color: var(--muted);
   font-size: var(--text-sm);
   line-height: 1.6;
+  text-align: center;
 }
 
-/* 한 문단에 이미지를 붙여 쓰면(![a](x) ![b](y)) 한 줄에 나란히 놓는다. 높이를 고정하지 않고 최대 높이만 둬서
-   원본이 360px보다 큰 이미지끼리는 높이가 같아진다. 합친 폭이 본문보다 넓으면 줄을 바꾸지 않고 같은 비율로 함께 줄어서
-   높이가 계속 같다(min-width: 0이 있어야 원래 폭 밑으로 줄어든다). 좁은 화면에서는 줄을 바꿔 위아래로 쌓는다(아래 @media). */
-.prose p:has(> img + img) {
+.prose-img-row {
   display: flex;
+  justify-content: center;
   align-items: flex-start;
   gap: 12px;
+  margin: 0 0 24px;
 }
 
-.prose p:has(> img + img) > img {
+.prose-img-group > .prose-img-row {
+  margin-bottom: 0;
+}
+
+.prose-img-row > .prose-img {
+  margin: 0;
+  min-width: 0;
+}
+
+.prose-img-row img {
+  margin: 0;
   min-width: 0;
   width: auto;
   height: auto;
   max-height: 360px;
+}
+
+.prose-img-row-tall img {
+  max-height: 640px;
 }
 
 .prose hr {
@@ -1740,11 +1763,12 @@ img {
     display: none;
   }
 
-  .prose p:has(> img + img) {
+  .prose-img-row {
     flex-wrap: wrap;
   }
 
-  .prose p:has(> img + img) > img {
+  .prose-img-row > .prose-img,
+  .prose-img-row img {
     width: 100%;
     max-height: none;
   }

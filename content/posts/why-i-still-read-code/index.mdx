@@ -6,8 +6,6 @@ tags: ["AI", "Software Engineering", "Essay"]
 draft: false
 ---
 
-import styles from "./post.module.css";
-
 ## TL;DR
 
 - "아직도 코드를 보세요?"라는 질문 앞에서 나는 **'아직은' 봐야 한다는 쪽**이다. 모든 코드를 사람이 리뷰하자는 뜻은 아니고, 어차피 이미 높아진 생산성을 되돌리는 것도 불가능하다.
@@ -26,9 +24,19 @@ import styles from "./post.module.css";
 
 주도권을 쥔다는것은 마치 차량의 핸들을 쥐는것과 같다.
 
-![사이버캡](/posts/why-i-still-read-code/tesla-cybercap-1.png) ![사이버캡 내부](/posts/why-i-still-read-code/tesla-cybercap-2.png)
-
-<small>테슬라 사이버캡 외관과 내부. 사진: Dllu([외관](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_oblique_view_dllu.jpg), [내부](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_interior_dllu.jpg)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko), 위키미디어 공용</small>
+<ImgRow
+  caption={
+    <>
+      테슬라 사이버캡 외관과 내부. 사진: Dllu(
+      <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_oblique_view_dllu.jpg">외관</a>,{" "}
+      <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_interior_dllu.jpg">내부</a>),{" "}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a>, 위키미디어 공용
+    </>
+  }
+>
+  <Img src="/posts/why-i-still-read-code/tesla-cybercap-1.png" alt="사이버캡" />
+  <Img src="/posts/why-i-still-read-code/tesla-cybercap-2.png" alt="사이버캡 내부" />
+</ImgRow>
 
 > 테슬라 사이버캡 핸들 없는데, 비슷하게 코드도 안 보는 시대가 올 거임
 
@@ -67,9 +75,11 @@ JSON 상하차도 정말 잘 지었다고 생각했는데, AI의 답변을 그�
 
 ## 내가 '기술자'라서 놓지 못하는 건 아닐까
 
-![영화 〈어쩔수가없다〉 (박찬욱, 2025) 中 "난 기술자야!"라고 외치는 장면](/posts/why-i-still-read-code/i-am-engineer.png)
-
-<small>영화 〈어쩔수가없다〉 (박찬욱, 2025) 中 "난 기술자야!"라고 외치는 장면</small>
+<Img
+  src="/posts/why-i-still-read-code/i-am-engineer.png"
+  alt='영화 〈어쩔수가없다〉 (박찬욱, 2025) 中 "난 기술자야!"라고 외치는 장면'
+  caption='영화 〈어쩔수가없다〉 (박찬욱, 2025) 中 "난 기술자야!"라고 외치는 장면'
+/>
 
 그럼에도 이해하고자 나 스스로를 의심해봤다. 혹시 나 자신을 소프트웨어 **엔지니어**라고 생각하기 때문에 코드 보는 걸 놓지 못하는 건 아닐까.
 
@@ -107,11 +117,11 @@ AI에게 `AGENTS.md`나 `CLAUDE.md` 같은 지침서는 권고사항일 뿐이�
 
 코드가 많아질수록 복잡도는 올라갈 수밖에 없다. 개발자는 이 복잡도가 최대한 올라가지 않도록 리팩터링을 한다. 유지보수가 쉽도록 구조를 다듬지만 당장 기능 업데이트는 없다(어떤 리팩터링이냐에 따라 속도는 빨라질 수 있다). 코드 복잡도가 늘어나는 속도를 최대한 낮추면서 시스템을 키워가는 작업이다.
 
-<div className={styles.narrow}>
-
-![AI가 모든 주도권을 가질 때와 개발자가 주도권을 가질 때의 코드 복잡성 비교](/posts/why-i-still-read-code/ai-vs-developer-ownership.png)
-
-</div>
+<Img
+  src="/posts/why-i-still-read-code/ai-vs-developer-ownership.png"
+  alt="AI가 모든 주도권을 가질 때와 개발자가 주도권을 가질 때의 코드 복잡성 비교"
+  narrow
+/>
 
 프로젝트가 작을 때는 AI에게 모든 주도권을 넘겨도 오히려 더 빠르고 단순해 보인다. 하지만 프로젝트가 커지고 어느 임계점을 넘어가면, '당장 돌아가는 코드'가 쌓이면서 복잡성이 가파르게 치솟는다. 그리고 이 임계점 이후엔 다시 만들어야한다. 반면 개발자가 주도권을 쥐고 구조를 다듬어 가면 초반에는 품이 조금 더 들더라도, 프로젝트가 커졌을 때 복잡성을 완만하게 붙잡아 둘 수 있다.
 
@@ -119,11 +129,11 @@ AI에게 `AGENTS.md`나 `CLAUDE.md` 같은 지침서는 권고사항일 뿐이�
 
 ## 왜 이런 문제가 생길까
 
-<div className={styles.narrow}>
-
-![기존 코드를 참고해 새 코드를 만들고 다시 코드베이스에 합류하는 AI의 개발 사이클](/posts/why-i-still-read-code/ai-development-cycle.png)
-
-</div>
+<Img
+  src="/posts/why-i-still-read-code/ai-development-cycle.png"
+  alt="기존 코드를 참고해 새 코드를 만들고 다시 코드베이스에 합류하는 AI의 개발 사이클"
+  narrow
+/>
 
 AI가 생성하는 코드가 어디서 왔는지 확인해보자. AI는 기존에 작성된 코드를 참고해 새 코드를 만들고, 그렇게 만들어진 코드가 다시 코드베이스에 쌓여 다음 작업의 참고 자료가 된다.
 
