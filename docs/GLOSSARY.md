@@ -8,20 +8,17 @@
 기술적으로 배운 것을 정리해 공개하는 글 한 편.
 _Avoid_: Article, 블로그 글
 
-**Review**:
-읽은 Book 한 권에 대해 쓴 감상평. 한 Book에는 Review가 하나뿐이며, 다시 읽으면 새로 쓰지 않고 기존 Review를 고친다.
-_Avoid_: Book (Review를 가리킬 때), 독후감, 서평
-
 **Book**:
-Review의 대상이 되는 책. 판(edition)이 다르면 다른 Book이다.
+읽은 책 한 권과 그 책에 대해 쓴 감상평. 책 한 권에 Book은 하나뿐이며, 다시 읽으면 새로 쓰지 않고 기존 Book을 고친다. 판(edition)이 다르면 다른 Book이다. Book의 날짜는 책의 출간일이 아니라 감상평의 Published date다.
+_Avoid_: Review, 독후감, 서평
 
 **Draft**:
-아직 공개하지 않은 Post나 Review. 사이트에 나타나지 않는다.
+아직 공개하지 않은 Post나 Book. 사이트에 나타나지 않는다.
 _Avoid_: 임시글, 비공개
 
 **Published date**:
-Post나 Review를 공개한 날. 처음 쓰기 시작한 날이 아니라, Draft에서 벗어난 날이다.
-_Avoid_: 작성일, 다 읽은 날
+Post나 Book의 감상평을 공개한 날. 처음 쓰기 시작한 날이 아니라, Draft에서 벗어난 날이다.
+_Avoid_: 작성일, 다 읽은 날, 출간일
 
 ## 이력
 
