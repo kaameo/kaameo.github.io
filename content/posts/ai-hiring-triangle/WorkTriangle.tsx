@@ -41,13 +41,13 @@ const arcDy = round(ARC_R * Math.cos(Math.atan(HALF_TAN)));
 const arc = `M${round(APEX_X - arcDx)} ${round(daeri.y + arcDy)}A${ARC_R} ${ARC_R} 0 0 0 ${round(APEX_X + arcDx)} ${round(daeri.y + arcDy)}`;
 
 const ALT =
-  "숙련도 h, 레버리지 θ로 그린 업무 삼각형. 대리 높이에서 내린 삼각형과 같은 θ로 과장 높이에서 내린 점선 삼각형을 겹쳐 그렸고, 과장 쪽이 밑변(오너십 범위)도 넓이(업무 총량)도 더 크다.";
+  "숙련도 h, 각도 θ로 그린 업무 삼각형. 대리 높이에서 내린 삼각형과 같은 θ로 과장 높이에서 내린 점선 삼각형을 겹쳐 그렸고, 과장 쪽이 밑변(오너십 범위)도 넓이(업무 총량)도 더 크다.";
 
 export default function WorkTriangle() {
   return (
     <Figure
       title="같은 θ라도 숙련도가 높을수록 오너십 범위와 업무 총량이 커진다"
-      caption="h = 숙련도 · θ = 레버리지 · 밑변 = 오너십 범위 · 넓이 = 업무 총량"
+      caption="h = 숙련도, θ = 각도, 밑변 = 오너십 범위, 넓이 = 업무 총량"
     >
       {/* 글자는 fill="currentColor"로 본문 글자색(--fg)을 따른다. */}
       <svg className={styles.svg} width={616} height={352} viewBox="24 70 616 352" fill="currentColor" role="img" aria-label={ALT}>
