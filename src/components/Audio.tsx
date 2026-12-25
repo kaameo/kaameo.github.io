@@ -37,7 +37,7 @@ export default function Audio({ src, title = "오디오 브리핑", caption, hre
   return (
     <figure className="audio-card no-print">
       <div className="audio-card-head">
-        <span className="audio-card-badge">{isPlaying ? "Playing" : "Audio"}</span>
+        <span className="audio-card-badge">Audio</span>
         <span className="audio-card-title">{title}</span>
         <a
           href={src}

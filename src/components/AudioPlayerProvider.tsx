@@ -35,6 +35,15 @@ type AudioPlayerContextValue = {
 
 type SnapSide = "left" | "right";
 
+type PersistedAudioState = {
+  track: AudioTrack;
+  currentTime: number;
+  playbackRate: number;
+  snapSide: SnapSide;
+  collapsed: boolean;
+};
+
+const STORAGE_KEY = "kaameo:audio-dock:v1";
 const RATES = [1, 1.25, 1.5, 2] as const;
 
 const AudioPlayerContext = createContext<AudioPlayerContextValue | null>(null);
@@ -60,23 +69,6 @@ export function PauseIcon() {
     <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
       <rect x="3.25" y="2.5" width="3.5" height="11" rx="1" />
       <rect x="9.25" y="2.5" width="3.5" height="11" rx="1" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M4 4l8 8M12 4l-8 8" />
     </svg>
   );
 }
@@ -143,7 +135,7 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
   const [duration, setDuration] = useState(0);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
   const [error, setError] = useState(false);
-  const [collapsed, setCollapsed] = useState(true);
+  const [collapsed, setCollapsed] = useState(false);
 
   // 좌/우 사이드 스냅 상태 (드래그 중 → 놓으면 exact pixel 목표로 부드럽게 glide → 완료 후 CSS 스냅 클래스로 인계)
   const [snapSide, setSnapSide] = useState<SnapSide>("right");
@@ -151,6 +143,9 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
   const [floatingPos, setFloatingPos] = useState<{ x: number; y: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const snapTimerRef = useRef<number | null>(null);
+  const pendingSeekRef = useRef<number | null>(null);
+  const lastSavedSecRef = useRef<number>(-1);
+  const restoredRef = useRef(false);
   const dragStateRef = useRef<{
     startX: number;
     startY: number;
@@ -184,6 +179,8 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
       }
 
       audio.pause();
+      pendingSeekRef.current = null;
+      lastSavedSecRef.current = -1;
       setError(false);
       setCurrentTime(0);
       setDuration(0);
@@ -229,16 +226,100 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
     setCurrentTime(0);
     setDuration(0);
     setError(false);
-    setCollapsed(true);
+    setCollapsed(false);
     setFloatingPos(null);
     setIsDragging(false);
     setSnappedTop(null);
     setSnapSide("right");
+    pendingSeekRef.current = null;
+    lastSavedSecRef.current = -1;
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {}
     if (snapTimerRef.current !== null) {
       window.clearTimeout(snapTimerRef.current);
       snapTimerRef.current = null;
     }
   }, []);
+
+  // 새로고침 시 같은 탭의 재생 상태(트랙·위치·배속·스냅 방향)를 일시정지 상태로 복원한다.
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        restoredRef.current = true;
+        return;
+      }
+      const parsed = JSON.parse(raw) as Partial<PersistedAudioState>;
+      if (!parsed.track?.src || !parsed.track?.title) {
+        restoredRef.current = true;
+        return;
+      }
+      const rate =
+        typeof parsed.playbackRate === "number" &&
+        RATES.includes(parsed.playbackRate as (typeof RATES)[number])
+          ? parsed.playbackRate
+          : 1;
+      const time =
+        typeof parsed.currentTime === "number" &&
+        Number.isFinite(parsed.currentTime) &&
+        parsed.currentTime > 0
+          ? parsed.currentTime
+          : 0;
+      const side: SnapSide = parsed.snapSide === "left" ? "left" : "right";
+      const isCollapsed = typeof parsed.collapsed === "boolean" ? parsed.collapsed : false;
+
+      setTrack(parsed.track);
+      setPlaybackRate(rate);
+      setSnapSide(side);
+      setCollapsed(isCollapsed);
+      setCurrentTime(time);
+      pendingSeekRef.current = time;
+
+      const audio = audioRef.current;
+      if (audio) {
+        audio.src = parsed.track.src;
+        audio.playbackRate = rate;
+      }
+    } catch {
+      // sessionStorage 접근 불가 환경에서는 무시한다.
+    } finally {
+      restoredRef.current = true;
+    }
+  }, []);
+
+  const persistState = useCallback(
+    (timeOverride?: number) => {
+      if (!restoredRef.current || !track) return;
+      const payload: PersistedAudioState = {
+        track,
+        currentTime: timeOverride ?? audioRef.current?.currentTime ?? currentTime,
+        playbackRate,
+        snapSide,
+        collapsed,
+      };
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {}
+    },
+    [collapsed, currentTime, playbackRate, snapSide, track],
+  );
+
+  useEffect(() => {
+    if (!track) return;
+    persistState();
+  }, [collapsed, persistState, playbackRate, snapSide, track]);
+
+  useEffect(() => {
+    if (!track) return;
+    const handleUnload = () => persistState();
+    window.addEventListener("pagehide", handleUnload);
+    window.addEventListener("beforeunload", handleUnload);
+    return () => {
+      window.removeEventListener("pagehide", handleUnload);
+      window.removeEventListener("beforeunload", handleUnload);
+    };
+  }, [persistState, track]);
 
   useEffect(() => {
     if (!track || typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
@@ -408,14 +489,35 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
         ref={audioRef}
         preload="metadata"
         onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onPause={(e) => {
+          setPlaying(false);
+          persistState(e.currentTarget.currentTime || 0);
+        }}
+        onEnded={() => {
+          setPlaying(false);
+          persistState(0);
+        }}
         onLoadedMetadata={(e) => {
-          setDuration(e.currentTarget.duration || 0);
+          const dur = e.currentTarget.duration || 0;
+          setDuration(dur);
           e.currentTarget.playbackRate = playbackRate;
+          if (pendingSeekRef.current !== null && dur > 0) {
+            const target = Math.min(pendingSeekRef.current, dur);
+            e.currentTarget.currentTime = target;
+            setCurrentTime(target);
+            pendingSeekRef.current = null;
+          }
         }}
         onDurationChange={(e) => setDuration(e.currentTarget.duration || 0)}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime || 0;
+          setCurrentTime(t);
+          const sec = Math.floor(t);
+          if (Math.abs(sec - lastSavedSecRef.current) >= 2) {
+            lastSavedSecRef.current = sec;
+            persistState(t);
+          }
+        }}
         onError={() => {
           setPlaying(false);
           setError(true);
@@ -479,16 +581,6 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
                 tabIndex={collapsed ? -1 : undefined}
               >
                 {playbackRate}x
-              </button>
-              <button
-                type="button"
-                className="audio-dock-btn"
-                onClick={close}
-                aria-label="오디오 닫기"
-                title="닫기"
-                tabIndex={collapsed ? -1 : undefined}
-              >
-                <CloseIcon />
               </button>
             </div>
             <button

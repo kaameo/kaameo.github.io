@@ -445,18 +445,18 @@ a.audio-dock-title:hover {
 .audio-dock-seek {
   display: block;
   width: 100%;
-  height: 3px;
+  height: 12px;
   margin: 0;
-  padding: 6px 0 0;
+  padding: 8px 0 0;
   border: 0;
   border-radius: 0;
   background-clip: content-box;
-  transition: height 0.15s ease;
+  transition: padding-top 0.15s ease;
 }
 
 .audio-dock-seek-wrap:hover .audio-dock-seek,
 .audio-dock-seek:focus-visible {
-  height: 5px;
+  padding-top: 6px;
 }
 
 .audio-dock-seek::-webkit-slider-thumb {
