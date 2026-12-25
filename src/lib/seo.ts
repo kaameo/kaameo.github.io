@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import { resume } from "@/data/resume";
 import type { Book } from "@/lib/books";
 import { stripInlineMarkdown } from "@/lib/content-text";
+import type { DigestMeta } from "@/lib/digests";
 import { caseFullTitle, getPortfolio, type Case } from "@/lib/portfolio";
 import type { PostMeta } from "@/lib/posts";
 import { site } from "@/lib/site";
@@ -31,6 +32,7 @@ type PageMetadataInput = {
   description: string;
   path: string;
   markdownPath?: string;
+  rssPath?: string;
   keywords?: string[];
   type?: "website" | "article" | "profile";
   publishedTime?: string;
@@ -48,6 +50,7 @@ export function buildPageMetadata({
   description,
   path,
   markdownPath,
+  rssPath = "/rss.xml",
   keywords,
   type = "website",
   publishedTime,
@@ -61,7 +64,7 @@ export function buildPageMetadata({
     ogTitle ?? (typeof title === "string" ? title : title && "absolute" in title ? title.absolute : site.defaultTitle);
   const ogImage = image ?? defaultOgImage(resolvedOgTitle);
   const types: Record<string, string> = {
-    "application/rss+xml": "/rss.xml",
+    "application/rss+xml": rssPath,
     "text/plain": "/llms.txt",
   };
   if (markdownPath) {
@@ -462,6 +465,94 @@ export function bookReviewJsonLd(book: Book) {
           image: absoluteUrl(book.cover),
           ...(book.link ? { sameAs: book.link } : {}),
         },
+      },
+    ],
+  };
+}
+
+export function digestsListJsonLd(digests: DigestMeta[]) {
+  const url = absoluteUrl("/digests/");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteNode(),
+      personNode(),
+      breadcrumbNode([
+        { name: "Home", path: "/" },
+        { name: "Digest", path: "/digests/" },
+      ]),
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `Digest | ${site.title}`,
+        description: `${site.author}가 선별한 외부 기술 아티클 요약, 개인 관점, 오디오 브리핑 모음`,
+        inLanguage: site.language,
+        isPartOf: { "@id": WEBSITE_ID },
+        author: { "@id": PERSON_ID },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: digests.length,
+          itemListElement: digests.map((digest, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: absoluteUrl(`/digests/${digest.slug}/`),
+            name: digest.title,
+          })),
+        },
+      },
+    ],
+  };
+}
+
+export function digestJsonLd(digest: DigestMeta) {
+  const path = `/digests/${digest.slug}/`;
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteNode(),
+      personNode(),
+      breadcrumbNode([
+        { name: "Home", path: "/" },
+        { name: "Digest", path: "/digests/" },
+        { name: digest.title, path },
+      ]),
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: digest.title,
+        description: digest.summary || digest.title,
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        datePublished: digest.date,
+        dateModified: digest.date,
+        inLanguage: site.language,
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+        keywords: digest.tags,
+        wordCount: digest.wordCount,
+        timeRequired: `PT${digest.readingMinutes}M`,
+        image: [absoluteUrl(site.ogImage)],
+        ...(digest.sources.length > 0
+          ? {
+              citation: digest.sources.map((src) => ({
+                "@type": "CreativeWork",
+                name: src.title,
+                url: src.url,
+              })),
+            }
+          : {}),
+        ...(digest.audio
+          ? {
+              audio: {
+                "@type": "AudioObject",
+                name: digest.audioTitle ?? `${digest.title} 오디오 브리핑`,
+                contentUrl: digest.audio,
+              },
+            }
+          : {}),
       },
     ],
   };

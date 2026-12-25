@@ -44,6 +44,16 @@ export function extractMarkdownImages(markdown: string): string[] {
   return images;
 }
 
+// 한국어 기준 분당 약 500자로 읽는 시간을 어림한다. 코드 블록, import 줄, 스스로 닫는 컴포넌트(<Chart ... />, 여러 줄이어도)는 뺀다.
+export function readingMinutes(content: string): number {
+  const text = content
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/^import .*$/gm, "")
+    .replace(/^<[A-Z][^>]*\/>[ \t]*$/gm, "")
+    .replace(/\s+/g, "");
+  return Math.max(1, Math.round(text.length / 500));
+}
+
 // JSON-LD wordCount용 어절 수. 코드 블록·import·JSX 컴포넌트 태그는 제외한다.
 export function countWords(markdown: string): number {
   const plain = markdown

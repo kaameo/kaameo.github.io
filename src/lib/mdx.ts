@@ -22,3 +22,8 @@ export async function loadCaseBody(slug: string): Promise<MDXContent> {
   const mod: Module = await import(`../../content/portfolio/${slug}.mdx`);
   return mod.default;
 }
+
+export async function loadDigestBody(slug: string): Promise<MDXContent> {
+  const mod: Module = await import(`../../content/digests/${slug}.mdx`);
+  return mod.default;
+}

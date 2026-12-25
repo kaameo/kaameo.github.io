@@ -1,0 +1,359 @@
+/* ---------- Resume ---------- */
+/* 이력서 저장소 resume.html의 모양을 사이트 글꼴과 색으로 옮겼다.
+   회사와 프로젝트는 같은 계층(이름 줄 → 한 줄 설명 → 업무 영역 → 불릿)으로 그린다. */
+
+/* Resume·Portfolio 맨 위 머리(ProfileHeader): 직무, 이름 줄, 연락처 */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-header-with-photo {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.profile-header-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 테두리(1px × 2)를 뺀 내부 이미지 크기가 정확히 112×144(35:45 정수 배수)가 되도록 고정해 1x 화면 서브픽셀 보간을 없앤다. */
+.profile-photo {
+  flex: none;
+  width: 114px;
+  height: 146px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.profile-role {
+  margin: 0;
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 이름 줄: 이름은 왼쪽, 문서 종류(Portfolio의 "포트폴리오")는 오른쪽 끝. 아래 가로줄은 resume.html의 name-rule. */
+.profile-name-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* portfolio.html의 .doc-type: 굵게, 넓은 자간. 자간이 마지막 글자 뒤에도 붙으므로 그만큼 오른쪽으로 당겨 끝을 가로줄 끝에 맞춘다. */
+.profile-doc-type {
+  margin-right: -0.3em;
+  padding-bottom: 4px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}
+
+/* 연락처 한 줄(Email // GitHub // Blog): 굵은 라벨, 주소, //. 위 간격은 헤더 gap(8px)과 더해 resume.html의 18px. */
+.profile-contact {
+  margin: 10px 0 0;
+  font-size: var(--text-base);
+}
+
+.contact-item {
+  white-space: nowrap;
+}
+
+.contact-sep {
+  margin: 0 9px;
+  font-weight: 700;
+}
+
+.profile-contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.resume-bullets a,
+.item-links a,
+.title-meta a {
+  color: var(--accent);
+}
+
+/* Resume 안의 링크(Summary 문장, 포트폴리오 안내)와 Resume·Portfolio의 프로젝트 서비스·GitHub 링크는
+   resume.html처럼 밑줄을 긋고 끝에 화살표(ArrowLink, .link-arrow)를 둔다. */
+.resume-bullets a,
+.item-links a,
+.title-meta a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+/* 링크 끝 화살표(Icons.tsx ArrowIcon): resume.html의 .arrow(9~10pt 글자에 7px)와 같은 비율. */
+.link-arrow {
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.15em;
+  vertical-align: 0.08em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+/* `코드` 표기: resume.html처럼 본문 글꼴에 회색 바탕과 테두리로 구별한다. */
+.resume code {
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--code);
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* 섹션 제목을 내용 위에 두고, 제목 아래 가로줄로 섹션을 나눈다.
+   Resume 간격(섹션, 업무, 불릿, 프로젝트 사이)은 resume.html과 같은 px 값이다. 인쇄는 이 화면을 그대로 줄여 A4 두 장에 넣는다. */
+.titled-section {
+  padding-top: 34px;
+}
+
+.titled-section h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.35;
+  /* resume.html처럼 대문자에 자간을 넓힌다. */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* 제목 오른쪽에 회색 안내("자세한 내용은 포트폴리오를…")를 둘 때는 둘을 한 줄로 묶고, 가로줄과 간격은 줄이 맡는다.
+   안내를 h2 밖에 둬야 스크린 리더와 목차에서 제목만 읽힌다. */
+.titled-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.titled-section-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.title-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* 직책, 프로젝트 사이는 가는 선으로 나눈다. */
+.resume-item + .resume-item {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* 이름은 왼쪽, 기간은 오른쪽. 폭이 좁으면 기간이 아래 줄로 내려간다. */
+.item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.item-head h2,
+.item-head h3 {
+  margin: 0;
+  font-size: var(--text-sub);
+  font-weight: 600;
+}
+
+/* Resume의 회사·프로젝트 이름과 Portfolio의 Project 이름(ItemHead의 large)은 아래 업무·Case 제목보다 크고 굵게 둔다. */
+.item-head .item-name {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.item-sub {
+  margin-left: 8px;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.item-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+
+.item-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: var(--text-sm);
+}
+
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.work {
+  margin-top: 12px;
+}
+
+.work-head h4 {
+  margin: 0;
+  font-size: var(--text-sub);
+  font-weight: 600;
+}
+
+/* 기술 스택·태그: Resume 업무 영역 제목 옆, Case 상세 머리 끝 */
+.resume-tags,
+.pd-tags {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* 불릿 목록(.bullets): 기호는 resume.html처럼 작은 회색 •, 들여쓰기는 글자 크기를 따라간다.
+   Resume 불릿(.resume-bullets), Portfolio 요약 Case 목록(.pf-cases), Case 상세 핵심 성과(.pd-highlights)가 쓰고, 간격과 글자 크기는 각자 정한다. */
+.bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullets > li {
+  position: relative;
+  padding-left: 0.85em;
+}
+
+.bullets > li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+/* 본문 글씨는 전 페이지 공통 --text-base(16px)로 맞추고, 목록형 문서는 행간만 1.65로 단정하게 둔다. 인쇄는 .print-doc zoom으로 A4에 맞춘다. */
+.resume-bullets {
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+/* 회사·프로젝트 이름 아래 한 줄 설명(Resume와 Portfolio 요약). 강조색 세로선으로 아래 불릿·Case 목록과 구별한다. */
+.item-intro {
+  margin: 6px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+/* Skills: 분류는 왼쪽, 기술은 쉼표로 이은 글자 한 줄(resume.html과 같은 모양). */
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.skill-group {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.skill-items {
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+.resume-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 학과·졸업 같은 한 줄 설명은 resume.html처럼 굵게. */
+.resume-entry-detail {
+  margin: 2px 0 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+.skill-list {
+    gap: 10px;
+  }
+
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .profile-header-with-photo {
+    gap: 16px;
+  }
+
+  .profile-photo {
+    width: 93px;
+    height: 119px;
+  }
+
+  /* 좁은 화면에서는 연락처를 한 항목씩 줄을 바꾸고 //를 뺀다. 사진이 옆에 붙어 폭이 좁을 때도 넘치지 않게 줄바꿈을 허용한다. */
+  .profile-contact {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-item {
+    white-space: normal;
+  }
+
+  .contact-sep {
+    display: none;
+}

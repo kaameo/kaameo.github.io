@@ -1,0 +1,63 @@
+/* ---------- 인쇄 ---------- */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #444444;
+    --line: #cccccc;
+    --accent: #000000;
+    --soft: #f2f2f2;
+    --code: #f6f6f6;
+    color-scheme: light;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* 쪽 경계에서 잘리지 않게 할 덩어리: Resume 업무 영역·프로젝트·학력·Skills, Portfolio 요약의 Case 한 줄 */
+  .work,
+  .resume-project,
+  .resume-entry,
+  .skill-list,
+  .pf-cases > li {
+    break-inside: avoid;
+  }
+
+  /* 쪽 끝에 홀로 남지 않게 다음 내용과 붙일 제목: 섹션 제목, 이름 줄, 사례 본문 소제목 */
+  .titled-section h2,
+  .titled-section-head,
+  .item-head,
+  .prose h2,
+  .prose h3 {
+    break-after: avoid;
+  }
+
+  /* 인쇄 문서(Resume, Portfolio 요약, 인쇄 전용 Portfolio)는 화면을 그대로 84%로 줄여 찍는다. 화면 본문 16px이 약 10pt가 되고
+     Resume는 A4 두 장에 들어간다. 크기·간격을 인쇄에서 따로 바꾸지 않아야 PDF가 화면과 같은 비율로 보인다. 링크는 PDF에서도 눌린다. */
+  .print-doc {
+    zoom: 0.84;
+  }
+
+  .pf-print-case {
+    break-before: page;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+}

@@ -1,0 +1,230 @@
+/* ---------- Portfolio ---------- */
+/* Portfolio 사이드바: 요약과 Case 상세에 함께 붙는다(portfolio/(browse)/layout.tsx). 인쇄 전용 페이지에는 없다.
+   본문(--max)은 다른 페이지처럼 가운데에 두고, 사이드바 영역(--aside: 목록 + --aside-gap + 세로선 + --aside-gap)을 본문 바로 왼쪽에 붙인다.
+   화면이 넓어지면 그 왼쪽이 비고, 좁으면 왼쪽 여백(--gutter)을 지키려고 목록이 줄어든다.
+   .page(main)를 기준으로 놓아서 세로선이 헤더 아래부터 페이지 끝까지 이어지고, 50%는 화면 가운데다. */
+.pf-sidebar {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(50% + var(--max) / 2 + var(--aside-gap));
+  width: min(
+    calc(var(--aside) - var(--aside-gap)),
+    calc(50% - var(--max) / 2 - var(--aside-gap) - var(--gutter))
+  );
+  padding: var(--page-top) calc(var(--aside-gap) - 1px) 0 0;
+  border-right: 1px solid var(--line);
+}
+
+/* --max + 2 × --aside. 미디어 쿼리는 변수를 읽지 못해 숫자로 적는다. */
+@media (min-width: 1440px) {
+  .pf-sidebar {
+    display: block;
+  }
+}
+
+.pf-nav,
+.pf-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 목록과 그 아래 PDF 링크를 함께 sticky로 따라오게 한다. 목록이 길면 목록만 세로로 스크롤하고, PDF 링크는 목록 밖이라 같이 움직이지 않는다.
+   overflow-y만 주면 가로도 스크롤할 수 있게 되므로 가로는 막는다. */
+.pf-sidebar-inner {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pf-nav {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: var(--text-sm);
+}
+
+/* 인쇄 전용 페이지로 가는 링크. 목록 아래 가는 선 밑에 두고, 색은 목록 링크와 같다. */
+.pf-sidebar-print {
+  flex: none;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.pf-nav a,
+.pf-sidebar-print {
+  display: block;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.pf-nav a:hover,
+.pf-nav a[aria-current="page"],
+.pf-sidebar-print:hover {
+  color: var(--fg);
+}
+
+.pf-nav-home,
+.pf-nav-project {
+  font-weight: 600;
+}
+
+.pf-nav-project + ul {
+  margin-top: 4px;
+}
+
+/* Case 제목은 길어서 여러 줄로 접힌다. 왼쪽 세로줄로 어느 Project의 Case인지 묶고, 보고 있는 Case는 줄을 굵게 강조한다.
+   줄이 굵어진 만큼 안쪽 여백을 줄여 글자 위치는 그대로 둔다. */
+.pf-nav .pf-nav-case {
+  padding: 3px 0 3px 12px;
+  border-left: 1px solid var(--line);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* 주요 사례 아래 따로 묶은 Case의 작은 제목(예: 기타). 왼쪽 세로줄은 Case 줄과 이어진다. */
+.pf-nav .pf-nav-group {
+  padding: 9px 0 3px 12px;
+  border-left: 1px solid var(--line);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.pf-nav .pf-nav-case[aria-current="page"] {
+  padding-left: 11px;
+  border-left: 2px solid var(--accent);
+  font-weight: 600;
+}
+
+/* 인쇄 전용 Portfolio(/portfolio/print/): 요약 뒤에 Case 전문을 이어 붙인다. 화면에서는 Case 사이를 선으로 나누고, 인쇄에서는 Case마다 새 쪽. */
+.pf-print-note {
+  margin: 0 0 32px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.pf-print-case {
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+/* Portfolio 요약: 제목 아래 Project를 차례로 나열한다. Project마다 이름 줄, 한 줄 설명, Case 목록을 두고, Case 하나가 상세 페이지 하나다.
+   이름 줄과 한 줄 설명은 Resume와 같은 ItemHead(.item-head), .item-intro를 쓰고, Project마다 위에 가는 선을 긋는다. */
+.pf-project {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+/* Case 목록. 묶음(주요 사례, 기타 등)마다 하나이고, group이 있는 묶음은 위에 작은 제목을 둔다. */
+.pf-case-group {
+  margin-top: 20px;
+}
+
+.pf-group-label {
+  margin: 0 0 10px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* Case 목록은 라벨형 불릿: "• 굵은 Case 제목: 핵심 성과". 줄 전체가 Case 링크이고 →는 오른쪽 끝.
+   Case 사이는 선 없이 간격으로만 나누고, 가로선은 Project 사이에만 둔다. */
+.pf-cases {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+.pf-cases a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.pf-case-label {
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.pf-cases a:hover .pf-case-label {
+  color: var(--accent);
+}
+
+.pf-case-more {
+  display: inline-block;
+  flex: none;
+  color: var(--muted);
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.pf-cases a:hover .pf-case-more {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+/* Case 상세 제목 아래 핵심 성과. 제목은 짧은 주제 이름이고, 무엇을 어떻게 해서 어떤 결과를 냈는지는 이 불릿이 맡는다. */
+.pd-highlights {
+  margin: 4px 0 0;
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+.pd-tags {
+  margin: 0;
+}
+
+.pd-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 32px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 어느 Project의 Case인지, 기간(.period, 고정폭), 내 역할. 회색. */
+.pd-kicker {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* 어느 Project의 Case인지: 프로젝트 이름은 본문색, 소속은 회색 */
+.pd-kicker-project {
+  color: var(--fg);
+}
+
+.pd-header h1 {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}

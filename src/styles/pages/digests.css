@@ -1,0 +1,141 @@
+/* ---------- Digest & Audio ---------- */
+.digest-intro {
+  margin: 8px 0 28px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.digest-empty {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.digest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.digest-item {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.digest-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.digest-link {
+  display: block;
+}
+
+.digest-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.digest-item-title {
+  margin: 0 0 6px;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.digest-link:hover .digest-item-title {
+  color: var(--accent);
+}
+
+.digest-item-summary {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.digest-badge,
+.audio-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--code);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.audio-card-badge {
+  background: var(--bg);
+}
+
+.digest-sources,
+.audio-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--code);
+}
+
+.digest-sources {
+  margin: 0 0 24px;
+  font-size: var(--text-sm);
+}
+
+.digest-sources-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.digest-sources ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.digest-sources li + li {
+  margin-top: 4px;
+}
+
+.digest-sources a {
+  color: var(--accent);
+}
+
+.digest-sources a:hover {
+  text-decoration: underline;
+}
+
+.audio-card {
+  margin: 24px 0;
+}
+
+.audio-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.audio-card-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.audio-player {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.audio-card-caption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}

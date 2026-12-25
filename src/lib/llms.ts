@@ -1,6 +1,7 @@
 import { resume, type Entry, type ResumeEntry } from "@/data/resume";
 import { getAllBooks, getBook, getBookMarkdown, storeName } from "@/lib/books";
 import { stripInlineMarkdown } from "@/lib/content-text";
+import { getAllDigests, getDigest, getDigestMarkdown } from "@/lib/digests";
 import { caseFullTitle, getCase, getCaseMarkdown, getCasesInReadingOrder, getPortfolio } from "@/lib/portfolio";
 import { getAllPosts, getPost, getPostMarkdown } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/seo";
@@ -156,6 +157,30 @@ export function renderBookMarkdown(slug: string): string | undefined {
   return [`# ${book.title} 감상평`, `> ${book.summary || `${book.author} 「${book.title}」 감상평`}`, metaLines.join("\n"), body].join("\n\n");
 }
 
+export function renderDigestMarkdown(slug: string): string | undefined {
+  const digest = getDigest(slug);
+  const body = getDigestMarkdown(slug);
+  if (!digest || !body) return undefined;
+
+  const metaLines = [
+    `- Curator: ${site.author} (${site.title})`,
+    `- Published: ${digest.date}`,
+    ...(digest.tags.length > 0 ? [`- Tags: ${digest.tags.join(", ")}`] : []),
+    `- Reading time: ${digest.readingMinutes} min`,
+    ...(digest.audio ? [`- Audio: ${digest.audio}`] : []),
+    `- Canonical: ${absoluteUrl(`/digests/${digest.slug}/`)}`,
+  ];
+
+  const sourcesBlock =
+    digest.sources.length > 0
+      ? `## Sources\n\n${digest.sources.map((src) => `- [${src.title}](${src.url})`).join("\n")}`
+      : "";
+
+  return [`# ${digest.title}`, `> ${digest.summary || digest.title}`, metaLines.join("\n"), sourcesBlock, body]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 // llmstxt.org 규격: H1 사이트명, 인용구 요약, 핵심 안내, H2 섹션별 "- [제목](URL): 설명".
 // 각 문서의 마크다운 미러(.md)와 전체 묶음(/llms-full.txt)을 함께 안내해 AI 에이전트가 토큰 낭비 없이 읽게 한다.
 export function renderLlmsTxt(): string {
@@ -185,6 +210,15 @@ export function renderLlmsTxt(): string {
     ),
   );
 
+  const digests = getAllDigests().map((d) => {
+    const tags = d.tags.length > 0 ? ` [${d.tags.join(", ")}]` : "";
+    return formatLink(
+      d.title,
+      `/digests/${d.slug}/`,
+      `(${d.date}) ${d.summary || d.title}${tags} — Markdown: ${absoluteUrl(`/digests/${d.slug}/index.md`)}`,
+    );
+  });
+
   const skillSummary = resume.skills.map((g) => `${g.group}: ${g.items.join(", ")}`).join(" | ");
   const aliases = site.alternateNames.filter((name) => name !== site.author).join(", ");
 
@@ -202,9 +236,11 @@ export function renderLlmsTxt(): string {
       formatLink("Resume", "/resume/", `경력, 프로젝트, 기술 스택을 정리한 이력서 — Markdown: ${absoluteUrl("/resume.md")}`),
       formatLink("Portfolio", "/portfolio/", `프로젝트별 설계 및 장애 복구 사례 요약 — Markdown: ${absoluteUrl("/portfolio.md")}`),
       formatLink("RSS Feed", "/rss.xml", "최신 기술 글 RSS 2.0 피드"),
+      formatLink("Digest RSS Feed", "/digests/rss.xml", "기술 아티클 Digest RSS 2.0 피드"),
       `- [GitHub](${site.github}): 오픈소스 및 프로젝트 저장소`,
     ].join("\n"),
     ["## Posts", ...posts].join("\n"),
+    ...(digests.length > 0 ? [["## Digests", ...digests].join("\n")] : []),
     ["## Portfolio", ...portfolio].join("\n"),
     ["## Optional", ...books].join("\n"),
   ].join("\n\n");
@@ -224,6 +260,10 @@ export function renderLlmsFullTxt(): string {
     .map((b) => renderBookMarkdown(b.slug))
     .filter((doc): doc is string => Boolean(doc));
 
+  const digestDocs = getAllDigests()
+    .map((d) => renderDigestMarkdown(d.slug))
+    .filter((doc): doc is string => Boolean(doc));
+
   return [
     `# ${site.title} — Full Knowledge Base`,
     `> ${site.description}`,
@@ -234,6 +274,7 @@ export function renderLlmsFullTxt(): string {
     renderPortfolioOverviewMarkdown(),
     ...caseDocs.flatMap((doc) => ["---", doc]),
     ...postDocs.flatMap((doc) => ["---", doc]),
+    ...digestDocs.flatMap((doc) => ["---", doc]),
     ...bookDocs.flatMap((doc) => ["---", doc]),
   ].join("\n\n");
 }

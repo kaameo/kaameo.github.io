@@ -1,0 +1,279 @@
+/* ---------- Markdown body ---------- */
+.prose {
+  font-size: var(--text-base);
+  line-height: 1.75;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose p {
+  margin: 0 0 24px;
+}
+
+.prose h2 {
+  margin: 56px 0 16px;
+  font-size: var(--text-h2);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 24px;
+}
+
+/* GitHub 마크다운처럼 큰 제목 아래에 가로선을 긋는다. */
+.prose h1,
+.prose h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose h3 {
+  margin: 40px 0 12px;
+  font-size: var(--text-h3);
+  line-height: 1.4;
+  scroll-margin-top: 24px;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 24px;
+  padding-left: 22px;
+}
+
+.prose li + li {
+  margin-top: 6px;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose blockquote {
+  margin: 0 0 24px;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--code);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.prose img {
+  display: block;
+  margin-inline: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+/* 본문 이미지·캡션(<Img>, <ImgRow>): 단일 이미지와 나란히 배치 모두 가운데 정렬한다. */
+.prose-img,
+.prose-img-group {
+  margin: 0 0 24px;
+}
+
+.prose-img-narrow img {
+  max-width: 600px;
+}
+
+.prose-img > figcaption,
+.prose-img-group > figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.prose-img-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.prose-img-group > .prose-img-row {
+  margin-bottom: 0;
+}
+
+.prose-img-row > .prose-img {
+  margin: 0;
+  min-width: 0;
+}
+
+.prose-img-row img {
+  margin: 0;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  max-height: 360px;
+}
+
+.prose-img-row-tall img {
+  max-height: 640px;
+}
+
+.prose hr {
+  margin: 48px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 24px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prose th,
+.prose td {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.h-anchor {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--muted) !important;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.heading:hover .h-anchor,
+.h-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* 코드 블록: rehype-pretty-code가 light/dark 두 테마 색을 변수로 넣어 준다 */
+.prose figure[data-rehype-pretty-code-figure] {
+  margin: 0 0 24px;
+}
+
+/* 그림 틀(src/components/Figure.tsx). 글 폴더의 그림 컴포넌트가 이 틀 안에 그린다. */
+.figure {
+  margin: 32px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* SVG는 width·height 속성 크기까지만 커지고, 좁은 화면에서는 비율을 지킨 채 줄어든다(img와 같다). */
+.figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.figure .figure-title {
+  margin: 0 0 10px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.figure .figure-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.code-block {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--code);
+  overflow: hidden;
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px 6px 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background-color: var(--hover);
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  background: transparent !important;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.code-block pre code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.code-block code span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="dark"] .code-block code span {
+  color: var(--shiki-dark);
+}
+
+@media (max-width: 640px) {
+.prose-img-row {
+    flex-wrap: wrap;
+  }
+
+  .prose-img-row > .prose-img,
+  .prose-img-row img {
+    width: 100%;
+    max-height: none;
+  }
+}

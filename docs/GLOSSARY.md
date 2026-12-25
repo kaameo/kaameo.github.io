@@ -12,8 +12,12 @@ _Avoid_: Article, 블로그 글
 읽은 책 한 권과 그 책에 대해 쓴 감상평. 책 한 권에 Book은 하나뿐이며, 다시 읽으면 새로 쓰지 않고 기존 Book을 고친다. 판(edition)이 다르면 다른 Book이다. Book의 날짜는 책의 출간일이 아니라 감상평의 Published date다.
 _Avoid_: Review, 독후감, 서평
 
+**Digest**:
+외부 기술 아티클을 선별해 AI 요약·개인 생각·오디오 브리핑을 함께 정리한 큐레이션 기록. 직접 쓴 기술 글(Post)과 분리한다.
+_Avoid_: News, 뉴스, 스크랩
+
 **Draft**:
-아직 공개하지 않은 Post나 Book. 사이트에 나타나지 않는다.
+아직 공개하지 않은 Post, Digest, Book. 사이트에 나타나지 않는다.
 _Avoid_: 임시글, 비공개
 
 **Published date**:

@@ -1,0 +1,70 @@
+/* 디자인 캔버스(kaameo.log 디자인)의 색, 글꼴, 960px 폭을 그대로 옮긴 스타일 */
+:root {
+  --bg: #ffffff;
+  --fg: #1b1d21;
+  --muted: #61666f;
+  --line: #e6e7ea;
+  --accent: #1f5f8b;
+  --soft: #eef0f2;
+  --code: #f6f7f8;
+  --hover: rgba(128, 128, 128, 0.14);
+  /* 그래프 색: 순서대로만 쓴다. 인접한 색끼리 색각 이상에서도 구분되는지 검증한 값이다. */
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --font-body:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 글자 크기 토큰: 전 페이지가 같은 계층을 공유한다(모바일은 @media에서 제목 계열만 한 단계 낮춘다). */
+  --text-display: 36px;
+  --text-title: 32px;
+  --text-h2: 24px;
+  --text-h3: 20px;
+  --text-sub: 18px;
+  --text-base: 16px;
+  --text-sm: 14px;
+  --text-mono: 13px;
+  --text-xs: 12px;
+  --max: 960px;
+  /* 레이아웃 폭: 좌우 여백, Portfolio 사이드바 영역(본문 왼쪽), 사이드바 목록과 세로선 사이, 본문 위 여백 */
+  --gutter: 24px;
+  --aside: 240px;
+  --aside-gap: 20px;
+  --page-top: 56px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #131518;
+  --fg: #e3e5e8;
+  --muted: #8b919b;
+  --line: #262a30;
+  --accent: #7db4dc;
+  --soft: #22262c;
+  --code: #1b1e23;
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-4: #c98500;
+  color-scheme: dark;
+}
+
+/* track은 같은 대상의 비어 있는 부분이다. 그 색을 배경과 섞어 옅게 쓴다(배경 대비 2:1 이상). */
+:root {
+  --chart-1-track: color-mix(in oklab, var(--chart-1) 55%, var(--bg));
+  --chart-2-track: color-mix(in oklab, var(--chart-2) 55%, var(--bg));
+  --chart-3-track: color-mix(in oklab, var(--chart-3) 55%, var(--bg));
+  --chart-4-track: color-mix(in oklab, var(--chart-4) 55%, var(--bg));
+}
+
+@media (max-width: 640px) {
+  :root {
+    --text-display: 28px;
+    --text-title: 26px;
+    --text-h2: 22px;
+    --text-h3: 18px;
+    --text-sub: 17px;
+  }
+}

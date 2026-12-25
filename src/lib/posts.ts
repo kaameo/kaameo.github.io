@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { cleanMdxForLlm, countWords, extractMarkdownImages } from "./content-text";
+import { cleanMdxForLlm, countWords, extractMarkdownImages, readingMinutes } from "./content-text";
 import { normalizeDate } from "./date";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
@@ -28,16 +28,6 @@ type PostSource = { slug: string; file: string; folder: boolean };
 // pnpm dev에서는 Draft도 주소로 열어 미리 볼 수 있다. 목록·RSS·사이트맵과 빌드(배포) 결과에는 나오지 않는다.
 // 또 글을 고치고 새로고침하면 바로 보이도록 개발 서버에서는 읽은 글을 캐시하지 않는다.
 const DEV = process.env.NODE_ENV === "development";
-
-// 한국어 기준 분당 약 500자로 읽는 시간을 어림한다. 코드 블록, import 줄, 스스로 닫는 컴포넌트(<Chart ... />, 여러 줄이어도)는 뺀다.
-function readingMinutes(content: string): number {
-  const text = content
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/^import .*$/gm, "")
-    .replace(/^<[A-Z][^>]*\/>[ \t]*$/gm, "")
-    .replace(/\s+/g, "");
-  return Math.max(1, Math.round(text.length / 500));
-}
 
 function listSources(): PostSource[] {
   if (!fs.existsSync(POSTS_DIR)) return [];
