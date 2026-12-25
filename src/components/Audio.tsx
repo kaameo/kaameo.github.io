@@ -42,6 +42,8 @@ export default function Audio({ src, title = "오디오 브리핑", caption, hre
         <a
           href={src}
           download
+          target="_blank"
+          rel="noopener noreferrer"
           className="audio-card-download"
           title="오디오 파일 다운로드"
         >

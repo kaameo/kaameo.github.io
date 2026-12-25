@@ -40,6 +40,7 @@ type PersistedAudioState = {
   currentTime: number;
   playbackRate: number;
   snapSide: SnapSide;
+  snappedTop: number | null;
   collapsed: boolean;
 };
 
@@ -194,14 +195,42 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
     [playbackRate, togglePlay, track?.src],
   );
 
-  const seek = useCallback((time: number) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const max = Number.isFinite(audio.duration) ? audio.duration : 0;
-    const clamped = Math.max(0, Math.min(time, max));
-    audio.currentTime = clamped;
-    setCurrentTime(clamped);
-  }, []);
+  const persistState = useCallback(
+    (timeOverride?: number) => {
+      if (!restoredRef.current || !track) return;
+      const liveTime = audioRef.current?.currentTime;
+      const resolvedTime =
+        timeOverride ??
+        (typeof liveTime === "number" && Number.isFinite(liveTime) && liveTime > 0
+          ? liveTime
+          : pendingSeekRef.current ?? 0);
+      const payload: PersistedAudioState = {
+        track,
+        currentTime: resolvedTime,
+        playbackRate,
+        snapSide,
+        snappedTop,
+        collapsed,
+      };
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {}
+    },
+    [collapsed, playbackRate, snapSide, snappedTop, track],
+  );
+
+  const seek = useCallback(
+    (time: number) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const max = Number.isFinite(audio.duration) ? audio.duration : 0;
+      const clamped = Math.max(0, Math.min(time, max));
+      audio.currentTime = clamped;
+      setCurrentTime(clamped);
+      persistState(clamped);
+    },
+    [persistState],
+  );
 
   const cycleRate = useCallback(() => {
     setPlaybackRate((prev) => {
@@ -242,6 +271,15 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
     }
   }, []);
 
+  const clampY = useCallback((y: number, height: number, side: SnapSide) => {
+    const topPad = 16;
+    const isMobile = window.innerWidth <= 640;
+    // 우측 하단에는 SiteDock(높이 ~46px + 여백 24px)이 있으므로 겹치지 않게 위로 여유를 둔다.
+    const bottomPad = side === "right" ? (isMobile ? 76 : 80) : 24;
+    const maxY = Math.max(topPad, window.innerHeight - height - bottomPad);
+    return Math.max(topPad, Math.min(y, maxY));
+  }, []);
+
   // 새로고침 시 같은 탭의 재생 상태(트랙·위치·배속·스냅 방향)를 일시정지 상태로 복원한다.
   useEffect(() => {
     try {
@@ -268,10 +306,15 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
           : 0;
       const side: SnapSide = parsed.snapSide === "left" ? "left" : "right";
       const isCollapsed = typeof parsed.collapsed === "boolean" ? parsed.collapsed : false;
+      const savedTop =
+        typeof parsed.snappedTop === "number" && Number.isFinite(parsed.snappedTop)
+          ? clampY(parsed.snappedTop, 46, side)
+          : null;
 
       setTrack(parsed.track);
       setPlaybackRate(rate);
       setSnapSide(side);
+      setSnappedTop(savedTop);
       setCollapsed(isCollapsed);
       setCurrentTime(time);
       pendingSeekRef.current = time;
@@ -286,29 +329,20 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
     } finally {
       restoredRef.current = true;
     }
-  }, []);
-
-  const persistState = useCallback(
-    (timeOverride?: number) => {
-      if (!restoredRef.current || !track) return;
-      const payload: PersistedAudioState = {
-        track,
-        currentTime: timeOverride ?? audioRef.current?.currentTime ?? currentTime,
-        playbackRate,
-        snapSide,
-        collapsed,
-      };
-      try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch {}
-    },
-    [collapsed, currentTime, playbackRate, snapSide, track],
-  );
+  }, [clampY]);
 
   useEffect(() => {
     if (!track) return;
     persistState();
-  }, [collapsed, persistState, playbackRate, snapSide, track]);
+  }, [collapsed, persistState, playbackRate, snapSide, snappedTop, track]);
+
+  useEffect(() => {
+    return () => {
+      if (snapTimerRef.current !== null) {
+        window.clearTimeout(snapTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!track) return;
@@ -334,15 +368,6 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
       audioRef.current?.pause();
     });
   }, [track]);
-
-  const clampY = useCallback((y: number, height: number, side: SnapSide) => {
-    const topPad = 16;
-    const isMobile = window.innerWidth <= 640;
-    // 우측 하단에는 SiteDock(높이 ~46px + 여백 24px)이 있으므로 겹치지 않게 위로 여유를 둔다.
-    const bottomPad = side === "right" ? (isMobile ? 76 : 80) : 24;
-    const maxY = Math.max(topPad, window.innerHeight - height - bottomPad);
-    return Math.max(topPad, Math.min(y, maxY));
-  }, []);
 
   const handleDragStart = useCallback(
     (e: ReactPointerEvent<HTMLElement>) => {
@@ -407,10 +432,17 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
       }
 
       const isMobile = window.innerWidth <= 640;
-      const gutter = 24;
+      const rootStyle = getComputedStyle(document.documentElement);
+      const readPx = (name: string, fallback: number) => {
+        const parsed = Number.parseFloat(rootStyle.getPropertyValue(name));
+        return Number.isFinite(parsed) ? parsed : fallback;
+      };
+      const gutter = readPx("--gutter", 24);
+      const max = readPx("--max", 960);
+      const aside = readPx("--aside", 240);
       const dockEdge = isMobile
         ? gutter
-        : Math.max(gutter, (window.innerWidth - 960 - 2 * 240) / 2);
+        : Math.max(gutter, (window.innerWidth - max - 2 * aside) / 2);
 
       const finalX = e.clientX - state.offsetX;
       const centerX = finalX + state.width / 2;
