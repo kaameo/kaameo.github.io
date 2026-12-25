@@ -1,7 +1,7 @@
 ---
 title: "Java Next: Valhalla부터 Detroit까지, 자바의 다음 10년"
 date: "2026-12-25"
-summary: "Amber·Loom·Panama·Valhalla·Leyden·Babylon·Detroit까지, 언어·런타임·AI/네이티브 영역을 아우르는 OpenJDK 주요 프로젝트 흐름 정리."
+summary: "Amber, Loom, Panama, Valhalla, Leyden, Babylon, Detroit까지 언어, 런타임, AI/네이티브 영역을 아우르는 OpenJDK 주요 프로젝트 흐름 정리"
 tags: [java, openjdk, jvm, ai]
 sources:
   - title: "Java Next - From Valhalla to Leyden, from Babylon to Panama, from Amber to Detroit (Inside.java)"
@@ -13,31 +13,43 @@ draft: false
 
 ## 내 생각
 
-Java/Spring이 꾸준히 이어져 온데에는 이미 레거시 환경이 Java/Spring이라 흐름을 따라 지금까지 이어져 왔다.
-AI가 발전하면서 언어에 대한 장벽은 사라졌고 Node.js, Python 등 메모리가 비교적 가벼운 형태의 서버가 늘어나는 추세이다.
+지금까지 Java/Spring이 꾸준히 쓰인 데에는 이미 쌓여 있는 레거시 환경의 영향이 크다. 레거시가 Java 환경이니 공고를 Java로 올리게 되고 신입들은 자연히 Java를 배워서 취업하게 된다. 그런데 AI가 발전하면서 이러한 언어 장벽이 거의 사라졌다.
 
-거기에 한술 더 떠서 Rust, Go 등 100mb도 안되는 메모리를 사용해 서버를 사용하는 경우도 간혹 보인다.
+Node.js나 Python처럼 상대적으로 가벼운 서버를 쓰는 흐름이 늘고 있고, 아예 Rust나 Go로 100MB도 안 되는 메모리로 서버를 띄우는 사례도 간혹 보인다.
+Java가 지금처럼 무거운 엔터프라이즈용 언어로만 남는다면 AI 시대에는 서서히 밀려나지 않을까 하는 생각이 든다.
 
-자바가 지금처럼 메모리 헤비한 엔터프라이즈용 언어로만 유지된다면 AI시대에는 서서히 사라지지 않을까.
+물론 Java 진영도 가만히 있지는 않는 것 같다. [이번 발표](https://www.youtube.com/watch?v=SwIqiKLcEzw)를 보면 크게 런타임과 AI 확장으로 대응하고 있다.
 
-Java 진영에서도 당연히 이에 대한 대응을 하고있다.
+<Img
+  src="/digests/java-next-valhalla-to-detroit/java-next-sketch.png"
+  alt="Cold Start와 Heavy Heap에 묶여 있던 JVM이 Leyden, Valhalla(경량, 고속)와 Panama, Babylon, Detroit(AI, 네이티브)로 진화하는 스케치"
+  caption="Java Next: 런타임 경량화(Leyden, Valhalla)와 AI 네이티브 확장(Panama, Babylon, Detroit)"
+/>
 
-1. **런타임 효율의 정면 돌파 (Leyden + Valhalla)**: 과거에는 기동 시간과 메모리 풋프린트를 줄이기 위해 GraalVM Native Image처럼 제약이 큰 별도 빌드 파이프라인을 감수해야 했다. Leyden의 AOT 캐시와 Valhalla의 값 클래스(Value Classes)가 표준 JVM 안으로 들어오면, 기존 Java/Spring 생태계의 호환성을 유지하면서도 컨테이너 환경의 콜드 스타트와 메모리 효율을 훨씬 자연스럽게 끌어올릴 수 있다.
-2. **AI·GPU·네이티브 생태계로의 확장 (Panama + Babylon + Detroit)**: AI 워크로드가 Python 중심으로 굳어져 있지만, 실제 대규모 서비스 서빙과 데이터 파이프라인은 여전히 JVM 위에서 돌아가는 경우가 많다. Panama의 FFM API로 네이티브 라이브러리 연동 비용을 낮추고, Babylon으로 GPU/ML 코드 변환의 기반을 깔고, Detroit로 Python·JS와의 상호운용성까지 탐색하는 흐름은 "AI 인프라를 전부 Python으로 갈아엎지 않아도 JVM에서 자연스럽게 흡수하겠다"는 전략으로 읽힌다.
+### 런타임 효율의 정면 돌파 (Leyden, Valhalla)
+
+과거에는 JVM 환경의 기동 시간과 RSS를 줄이기 위해 GraalVM Native Image처럼 제약이 큰 별도 빌드를 감수해야 했다. 나도 메모리 부족으로 인해 [GraalVM Native Image 전환](/portfolio/hapbang-native-image)을 직접 해봤지만 빌드 시간이 길어지거나 리플렉션 문제 때문에 모든 앱에 적용하기는 어려웠다. Leyden의 AOT 캐시와 Valhalla의 값 클래스(Value Classes)가 표준 JVM에 들어오게 되면 기존 Java/Spring 생태계의 호환성을 유지하면서 컨테이너 환경의 콜드 스타트와 메모리 부담을 줄일 수 있다.
+
+### AI/GPU/네이티브 생태계 확장 (Panama, Babylon, Detroit)
+
+AI 생태계가 Python 중심으로 돌아가는 건 맞지만 실제 대규모 서비스와 데이터 파이프라인(Spark, Kafka 등)은 여전히 JVM 환경에서 돌아가는 경우가 많다. Panama로 자바에서 C/C++ 네이티브 라이브러리를 직접 호출하고 Babylon으로 자바 코드를 GPU/ML 연산으로 바꿔 돌릴 수 있게 만들고 있다. 여기에 Detroit로 JVM 안에서 Python이나 JS 같은 다른 언어까지 함께 쓰려는 걸 보면 결국 AI 인프라를 전부 Python으로 갈아엎지 않고 JVM 환경으로 흡수하겠다는 전략으로 보인다.
 
 ## 핵심 요약
 
-Oracle의 Java Developer Advocate인 Nicolai Parlog가 Devoxx Belgium에서 발표한 *Java Next* 세션은 현재 OpenJDK에서 진행 중인 7개 핵심 프로젝트가 자바 플랫폼을 어떻게 바꾸고 있는지 한눈에 짚는다.
+Oracle의 Java Developer Advocate인 Nicolai Parlog가 Devoxx Belgium에서 발표한 _Java Next_ 세션은 현재 OpenJDK에서 진행 중인 7개 핵심 프로젝트가 자바 플랫폼을 어떻게 바꾸고 있는지 한눈에 짚는다.
 
 ### 언어와 동시성
-* **Project Amber**: 패턴 매칭, 레코드(Record) 등 개발자 생산성과 언어 표현력을 높이는 문법 개선을 지속한다.
-* **Project Loom**: 경량 가상 스레드(Virtual Threads)와 구조적 동시성(Structured Concurrency)을 통해 높은 처리량의 동시성 코드를 단순한 동기 스타일로 작성할 수 있게 한다.
+
+- **Project Amber**: 패턴 매칭, 레코드(Record) 등 개발자 생산성과 언어 표현력을 높이는 문법 개선을 지속한다.
+- **Project Loom**: 경량 가상 스레드(Virtual Threads)와 구조적 동시성(Structured Concurrency)을 통해 높은 처리량의 동시성 코드를 단순한 동기 스타일로 작성할 수 있게 한다.
 
 ### 런타임 성능과 메모리
-* **Project Valhalla**: 원시 타입(`int`, `double`)과 참조 객체 사이의 오래된 간극을 값 클래스(Value Classes)로 메워, 객체 지향의 추상화를 유지하면서도 메모리 레이아웃과 캐시 지역성을 크게 개선한다.
-* **Project Leyden**: AOT(Ahead-of-Time) 캐시와 정적 최적화를 표준 JVM에 도입해 애플리케이션 기동 시간, 피크 성능 도달 시간(warmup), 메모리 풋프린트를 줄인다.
+
+- **Project Valhalla**: 원시 타입(`int`, `double`)과 참조 객체 사이의 오래된 간극을 값 클래스(Value Classes)로 메워, 객체 지향의 추상화를 유지하면서도 메모리 레이아웃과 캐시 지역성을 크게 개선한다.
+- **Project Leyden**: AOT(Ahead-of-Time) 캐시와 정적 최적화를 표준 JVM에 도입해 애플리케이션 기동 시간, 피크 성능 도달 시간(warmup), 메모리 풋프린트를 줄인다.
 
 ### 네이티브·GPU·다언어 상호운용성
-* **Project Panama**: 오래되고 위험한 JNI를 대체하는 Foreign Function & Memory(FFM) API를 통해 C/C++ 등 네이티브 코드와 외부 메모리에 안전하고 빠르게 접근한다.
-* **Project Babylon**: 코드 리플렉션(Code Reflection)을 도입해 자바 코드를 GPU 연산, AI/ML 프레임워크, 외부 쿼리 모델 등으로 변환·실행할 수 있는 기반을 마련한다.
-* **Project Detroit**: JVM 생태계 안에서 Python, JavaScript 같은 다른 언어와 매끄럽게 상호운용할 수 있는 방향을 탐색한다.
+
+- **Project Panama**: 오래되고 위험한 JNI를 대체하는 Foreign Function & Memory(FFM) API를 통해 C/C++ 등 네이티브 코드와 외부 메모리에 안전하고 빠르게 접근한다.
+- **Project Babylon**: 코드 리플렉션(Code Reflection)을 도입해 자바 코드를 GPU 연산, AI/ML 프레임워크, 외부 쿼리 모델 등으로 변환·실행할 수 있는 기반을 마련한다.
+- **Project Detroit**: JVM 생태계 안에서 Python, JavaScript 같은 다른 언어와 매끄럽게 상호운용할 수 있는 방향을 탐색한다.
