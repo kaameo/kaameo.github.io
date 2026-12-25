@@ -21,7 +21,7 @@ export default function DigestsPage() {
     <>
       <JsonLd data={digestsListJsonLd(digests)} />
       <h1 className="page-title">Digest</h1>
-      <p className="digest-intro">골라 읽고, 요약하고, 생각을 덧붙입니다.</p>
+      <p className="digest-intro">흥미롭게 본 기술 글과 발표 정리.</p>
 
       {digests.length === 0 ? (
         <p className="digest-empty">아직 공개된 Digest가 없습니다.</p>

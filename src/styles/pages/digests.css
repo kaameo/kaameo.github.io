@@ -126,16 +126,395 @@
 .audio-card-title {
   font-size: var(--text-sm);
   font-weight: 600;
+  min-width: 0;
+  flex: 1;
 }
 
-.audio-player {
-  display: block;
-  width: 100%;
-  height: 40px;
+.audio-card-download {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.audio-card-download:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.audio-play-btn {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.audio-play-btn:hover {
+  background: var(--hover);
+  border-color: var(--muted);
+}
+
+.audio-seek,
+.audio-dock-seek {
+  --progress: 0%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--progress),
+    var(--line) var(--progress),
+    var(--line) 100%
+  );
+  cursor: pointer;
+}
+
+.audio-seek {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.audio-seek:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.audio-seek::-webkit-slider-thumb,
+.audio-dock-seek::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+}
+
+.audio-seek::-moz-range-thumb,
+.audio-dock-seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+}
+
+.audio-time {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.audio-rate-btn,
+.audio-dock-rate {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.audio-rate-btn:hover,
+.audio-dock-rate:hover {
+  color: var(--fg);
+  background: var(--hover);
 }
 
 .audio-card-caption {
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--muted);
   font-size: var(--text-xs);
+}
+
+/* ---------- Persistent Audio Mini Bar (SiteDock과 같은 디자인 언어) ---------- */
+@keyframes audio-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes audio-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-dock {
+  --dock-edge: max(var(--gutter), calc((100% - var(--max) - 2 * var(--aside)) / 2));
+  position: fixed;
+  bottom: var(--gutter);
+  z-index: 40;
+  height: 46px;
+  max-width: min(420px, calc(100vw - 2 * var(--gutter) - 144px));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  overflow: hidden;
+  cursor: grab;
+  animation: audio-dock-in 0.18s ease-out;
+  transition:
+    left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
+}
+
+.audio-dock.snap-left {
+  left: var(--dock-edge);
+  right: auto;
+}
+
+.audio-dock.snap-right {
+  right: var(--dock-edge);
+  left: auto;
+  bottom: calc(var(--gutter) + 56px);
+}
+
+.audio-dock.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  transition: none;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.16);
+}
+
+.audio-dock-row {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  touch-action: none;
+}
+
+.audio-dock-extra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 320px;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.audio-dock.is-collapsed .audio-dock-extra {
+  max-width: 0;
+  opacity: 0;
+  margin: 0 -3px;
+  pointer-events: none;
+}
+
+.audio-eq {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  padding: 0 2px;
+}
+
+.audio-eq i {
+  display: block;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--muted);
+  transform: scaleY(0.35);
+  transform-origin: bottom;
+  transition: background-color 0.15s ease;
+}
+
+.audio-eq.is-playing i {
+  background: var(--accent);
+  animation: audio-eq-bar 0.9s ease-in-out infinite;
+}
+
+.audio-eq.is-playing i:nth-child(2) {
+  animation-delay: 0.2s;
+  animation-duration: 0.75s;
+}
+
+.audio-eq.is-playing i:nth-child(3) {
+  animation-delay: 0.4s;
+  animation-duration: 1.05s;
+}
+
+.audio-dock-btn {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.audio-dock-btn:hover {
+  background-color: var(--hover);
+}
+
+.audio-dock-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg);
+}
+
+a.audio-dock-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.audio-dock-time {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 보이는 선은 얇게 유지하되 바닥 가장자리에 겹쳐 높이를 늘리지 않고 터치/클릭 히트 영역을 12px 확보한다. */
+.audio-dock-seek-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  display: flex;
+  align-items: flex-end;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.audio-dock.is-collapsed .audio-dock-seek-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-dock-seek {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin: 0;
+  padding: 6px 0 0;
+  border: 0;
+  border-radius: 0;
+  background-clip: content-box;
+  transition: height 0.15s ease;
+}
+
+.audio-dock-seek-wrap:hover .audio-dock-seek,
+.audio-dock-seek:focus-visible {
+  height: 5px;
+}
+
+.audio-dock-seek::-webkit-slider-thumb {
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.audio-dock-seek::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.audio-dock-seek-wrap:hover .audio-dock-seek::-webkit-slider-thumb,
+.audio-dock-seek:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.audio-dock-seek-wrap:hover .audio-dock-seek::-moz-range-thumb,
+.audio-dock-seek:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .audio-dock:not(.is-collapsed) {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(var(--gutter) + 52px);
+    max-width: none;
+    cursor: default;
+  }
+
+  .audio-dock:not(.is-collapsed) .audio-dock-extra {
+    flex: 1;
+    max-width: 100%;
+  }
+
+  .audio-dock.is-collapsed.snap-left {
+    left: var(--gutter);
+    bottom: var(--gutter);
+  }
+
+  .audio-dock.is-collapsed.snap-right {
+    right: var(--gutter);
+    bottom: calc(var(--gutter) + 52px);
+  }
+
+  .audio-dock-time {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-dock,
+  .audio-eq.is-playing i {
+    animation: none !important;
+  }
 }

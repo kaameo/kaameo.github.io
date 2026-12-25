@@ -100,6 +100,7 @@ export default async function DigestPage({ params }: { params: Promise<Params> }
             src={digest.audio}
             title={digest.audioTitle ?? "NotebookLM 오디오 브리핑"}
             caption="AI로 생성된 대화형 오디오 요약입니다."
+            href={`/digests/${digest.slug}/`}
           />
         )}
 

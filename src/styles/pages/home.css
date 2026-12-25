@@ -156,13 +156,28 @@
   padding: 16px 0;
 }
 
-.compact-item span {
+.section-links {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.compact-item > span {
   font-size: var(--text-sub);
   font-weight: 500;
   line-height: 1.5;
 }
 
-.compact-item:hover span {
+.compact-item-title {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.compact-item:hover > span:not(.compact-item-title),
+.compact-item:hover .compact-item-title > span:first-child {
   text-decoration: underline;
   text-underline-offset: 3px;
 }

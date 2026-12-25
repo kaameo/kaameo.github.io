@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import AudioPlayerProvider from "@/components/AudioPlayerProvider";
 import Header from "@/components/Header";
 import SiteDock from "@/components/SiteDock";
 import { site } from "@/lib/site";
@@ -86,11 +87,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <Header />
-        <main className="page">
-          <div className="container">{children}</div>
-        </main>
-        <SiteDock />
+        <AudioPlayerProvider>
+          <Header />
+          <main className="page">
+            <div className="container">{children}</div>
+          </main>
+          <SiteDock />
+        </AudioPlayerProvider>
       </body>
       {site.gaId && <GoogleAnalytics gaId={site.gaId} />}
     </html>

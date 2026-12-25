@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { getCase } from "@/lib/portfolio";
 import { getAllPosts } from "@/lib/posts";
+import { getAllDigests } from "@/lib/digests";
 import { getAllBooks } from "@/lib/books";
 import { formatDot } from "@/lib/date";
 import { buildPageMetadata, homeJsonLd } from "@/lib/seo";
@@ -45,7 +46,24 @@ export default function HomePage() {
     },
   ];
 
-  const recent = getAllPosts().slice(0, 5);
+  const recent = [
+    ...getAllPosts().map((post) => ({
+      kind: "post" as const,
+      slug: post.slug,
+      date: post.date,
+      title: post.title,
+      href: `/posts/${post.slug}/`,
+    })),
+    ...getAllDigests().map((digest) => ({
+      kind: "digest" as const,
+      slug: digest.slug,
+      date: digest.date,
+      title: digest.title,
+      href: `/digests/${digest.slug}/`,
+    })),
+  ]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 5);
   // 겹쳐 쌓을 때 최신 책이 맨 앞(오른쪽)에 오도록 뒤집는다.
   const covers = getAllBooks().slice(0, 3).reverse();
 
@@ -118,12 +136,18 @@ export default function HomePage() {
         <section aria-labelledby="recent-posts">
           <div className="section-head">
             <h2 id="recent-posts">최근 글</h2>
-            <Link href="/posts/">전체 보기 →</Link>
+            <span className="section-links">
+              <Link href="/posts/">Post →</Link>
+              <Link href="/digests/">Digest →</Link>
+            </span>
           </div>
-          {recent.map((post) => (
-            <Link key={post.slug} href={`/posts/${post.slug}/`} className="compact-item">
-              <time dateTime={post.date}>{formatDot(post.date)}</time>
-              <span>{post.title}</span>
+          {recent.map((item) => (
+            <Link key={`${item.kind}-${item.slug}`} href={item.href} className="compact-item">
+              <time dateTime={item.date}>{formatDot(item.date)}</time>
+              <span className="compact-item-title">
+                <span>{item.title}</span>
+                {item.kind === "digest" && <span className="digest-badge">Digest</span>}
+              </span>
             </Link>
           ))}
         </section>

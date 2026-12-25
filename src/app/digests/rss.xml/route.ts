@@ -53,7 +53,7 @@ export function GET() {
     `<title>${escape(`${site.title} Digest`)}</title>`,
     `<link>${site.url}/digests/</link>`,
     `<atom:link href="${site.url}/digests/rss.xml" rel="self" type="application/rss+xml"/>`,
-    `<description>${escape("골라 읽고, 요약하고, 생각을 덧붙입니다.")}</description>`,
+    `<description>${escape("흥미롭게 본 기술 글과 발표 정리.")}</description>`,
     `<language>${site.language}</language>`,
     `<lastBuildDate>${lastBuildDate}</lastBuildDate>`,
     items,
