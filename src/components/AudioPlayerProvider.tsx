@@ -154,6 +154,7 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
     offsetY: number;
     width: number;
     height: number;
+    minY: number;
     moved: boolean;
   } | null>(null);
 
@@ -271,14 +272,24 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
     }
   }, []);
 
-  const clampY = useCallback((y: number, height: number, side: SnapSide) => {
-    const topPad = 16;
-    const isMobile = window.innerWidth <= 640;
-    // 우측 하단에는 SiteDock(높이 ~46px + 여백 24px)이 있으므로 겹치지 않게 위로 여유를 둔다.
-    const bottomPad = side === "right" ? (isMobile ? 76 : 80) : 24;
-    const maxY = Math.max(topPad, window.innerHeight - height - bottomPad);
-    return Math.max(topPad, Math.min(y, maxY));
+  // 헤더(.site-header) 영역 위로 오디오 독이 올라가지 않도록 최소 top 좌표를 계산한다.
+  const getMinTop = useCallback(() => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 65;
+    return headerHeight + 16;
   }, []);
+
+  const clampY = useCallback(
+    (y: number, height: number, side: SnapSide) => {
+      const topPad = getMinTop();
+      const isMobile = window.innerWidth <= 640;
+      // 우측 하단에는 SiteDock(높이 ~46px + 여백 24px)이 있으므로 겹치지 않게 위로 여유를 둔다.
+      const bottomPad = side === "right" ? (isMobile ? 76 : 80) : 24;
+      const maxY = Math.max(topPad, window.innerHeight - height - bottomPad);
+      return Math.max(topPad, Math.min(y, maxY));
+    },
+    [getMinTop],
+  );
 
   // 새로고침 시 같은 탭의 재생 상태(트랙·위치·배속·스냅 방향)를 일시정지 상태로 복원한다.
   useEffect(() => {
@@ -392,12 +403,13 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
         offsetY: e.clientY - rect.top,
         width: rect.width,
         height: rect.height,
+        minY: getMinTop(),
         moved: false,
       };
       setFloatingPos({ x: rect.left, y: rect.top });
       setIsDragging(true);
     },
-    [collapsed],
+    [collapsed, getMinTop],
   );
 
   useEffect(() => {
@@ -414,10 +426,10 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
       }
       const pad = 12;
       const maxX = Math.max(pad, window.innerWidth - state.width - pad);
-      const maxY = Math.max(pad, window.innerHeight - state.height - pad);
+      const maxY = Math.max(state.minY, window.innerHeight - state.height - pad);
       setFloatingPos({
         x: Math.max(pad, Math.min(e.clientX - state.offsetX, maxX)),
-        y: Math.max(pad, Math.min(e.clientY - state.offsetY, maxY)),
+        y: Math.max(state.minY, Math.min(e.clientY - state.offsetY, maxY)),
       });
     };
 
