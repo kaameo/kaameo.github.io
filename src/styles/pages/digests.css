@@ -293,6 +293,7 @@
     left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.2s ease;
 }
 
@@ -333,7 +334,8 @@
   overflow: hidden;
   transition:
     max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
+    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease 0.06s;
 }
 
 .audio-dock.is-collapsed .audio-dock-extra {
@@ -341,6 +343,10 @@
   opacity: 0;
   margin: 0 -3px;
   pointer-events: none;
+  transition:
+    max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.12s ease;
 }
 
 .audio-eq {
@@ -434,12 +440,13 @@ a.audio-dock-title:hover {
   display: flex;
   align-items: flex-end;
   opacity: 1;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease 0.06s;
 }
 
 .audio-dock.is-collapsed .audio-dock-seek-wrap {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.12s ease;
 }
 
 .audio-dock-seek {
@@ -484,27 +491,39 @@ a.audio-dock-title:hover {
 }
 
 @media (max-width: 640px) {
+  /* 모바일에서는 snap 방향 한쪽 끝만 고정하고 width를 보간해 접기/펼치기 시 위치·폭 튐을 막는다. */
+  .audio-dock {
+    --dock-edge: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+    max-width: calc(100% - 2 * var(--gutter));
+  }
+
   .audio-dock:not(.is-collapsed) {
-    left: var(--gutter);
-    right: var(--gutter);
-    bottom: calc(var(--gutter) + 52px);
-    max-width: none;
     cursor: default;
   }
 
-  .audio-dock:not(.is-collapsed) .audio-dock-extra {
-    flex: 1;
-    max-width: 100%;
+  .audio-dock.snap-left,
+  .audio-dock.snap-right {
+    bottom: calc(var(--gutter) + 52px);
+  }
+
+  /* 접힌 폭: 테두리 2 + 패딩 12 + 재생 32 + 간격 6 + 이퀄라이저 14 + 간격 6 + 펼치기 32 = 104px */
+  .audio-dock.is-collapsed {
+    width: 104px;
   }
 
   .audio-dock.is-collapsed.snap-left {
-    left: var(--gutter);
     bottom: var(--gutter);
   }
 
   .audio-dock.is-collapsed.snap-right {
-    right: var(--gutter);
     bottom: calc(var(--gutter) + 52px);
+  }
+
+  .audio-dock-extra,
+  .audio-dock.is-collapsed .audio-dock-extra {
+    flex: 1 1 0;
+    max-width: none;
   }
 
   .audio-dock-time {

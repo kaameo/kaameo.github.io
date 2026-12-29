@@ -630,7 +630,14 @@ export default function AudioPlayerProvider({ children }: { children: ReactNode 
             <button
               type="button"
               className="audio-dock-btn"
-              onClick={() => setCollapsed((prev) => !prev)}
+              onClick={() => {
+                if (snapTimerRef.current !== null) {
+                  window.clearTimeout(snapTimerRef.current);
+                  snapTimerRef.current = null;
+                  setFloatingPos(null);
+                }
+                setCollapsed((prev) => !prev);
+              }}
               aria-label={collapsed ? "오디오 바 펼치기" : "오디오 바 접기"}
               title={collapsed ? track.title : "접기"}
             >
